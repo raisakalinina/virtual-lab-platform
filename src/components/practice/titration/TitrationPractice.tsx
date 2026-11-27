@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { EquipmentNotes, ExperimentJournal } from '../EquipmentNote'
 import { TrainerOptions } from '../TrainerControls'
+import { MobileGuide } from '../bench/MobileGuide'
 import { usePracticeNotice } from '../PracticeNotice'
 import { at, Bench, clamp, distance, type BenchGesture, type Point } from '../bench/Bench'
 import { acidity, addNote, advanceFlow, baseMolarity, capacity, decimal, newTitration, pipetteMark, reading } from './TitrationEngine'
@@ -201,6 +202,10 @@ export function TitrationPractice({ onComplete }: { onComplete: () => void }) {
   }
 
   return <>
+    <MobileGuide>{!mounted ? 'Перетащите бюретку в зажим.' : !state.level && state.initial === null
+      ? 'Поставьте воронку и заполните бюретку.'
+      : !state.acidVolume ? 'Подготовьте пробу пипеткой и перенесите её в колбу.'
+      : 'Следите за мениском и окраской. Регулируйте кран и перемешивайте колбу.'}</MobileGuide>
     <div className="trainer-board titration-board">
       <div className="trainer-stage">
         <Bench label="Стол для титрования" onStart={gesture => {

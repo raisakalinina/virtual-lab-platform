@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ExperimentTools } from './ExperimentTools'
+import { MobileGuide } from './bench/MobileGuide'
 import { usePracticeNotice } from './PracticeNotice'
 import { EquipmentNotes, ExperimentJournal } from './EquipmentNote'
 import { weighingEquipmentInfo } from '../../data/practiceEquipmentInfo'
@@ -70,7 +71,7 @@ export function WeighingExperiment() {
     setOffset(null)
   }
 
-  return <div className="practice-workbench">
+  return <><MobileGuide>Поставьте пустой бюкс на весы, обнулите показание и добавьте пробу.</MobileGuide><div className="practice-workbench">
     <figure className="practice-stage weighing-stage">
       <div className="scale-display"><span>Показание весов</span><strong>{grams(mass)}</strong></div>
       <svg viewBox="0 0 440 315" role="img" aria-labelledby="scale-visual-title">
@@ -116,6 +117,6 @@ export function WeighingExperiment() {
       ]} />
       <ExperimentTools hint="Кнопка «Тара» обнуляет текущее показание. Нажмите её в тот момент, когда на весах стоит только пустой бюкс." reset={reset} />
     </div>
-  </div>
+  </div></>
 }
 

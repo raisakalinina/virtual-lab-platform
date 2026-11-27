@@ -20,3 +20,17 @@
 @keyframes micro-inset { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 850px) { .microscopy-board { grid-template-columns: minmax(0, 1fr); } }
 
+
+.micro-inline-controls, .micro-cover-control { padding: .55rem .65rem; background: #122b39; border: 1px solid #527785; border-radius: 9px; }
+.micro-objectives { display: flex; gap: .35rem; margin-bottom: .35rem; }
+.micro-objectives button { flex: 1; min-height: 36px; }
+.micro-objectives button[aria-pressed='true'] { background: #285562; color: var(--accent); border-color: var(--accent); }
+.micro-inline-ranges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .55rem; font-size: .81rem; }
+.micro-inline-ranges label, .micro-cover-control { display: grid; gap: .1rem; color: var(--text); }
+.micro-inline-ranges input, .micro-cover-control input { width: 100%; min-width: 0; height: 22px; margin: 0; accent-color: #91efdb; }
+.micro-cover-control { margin-top: .5rem; line-height: 1.4; }
+.micro-cover-control strong { color: var(--accent); }
+@media (max-width: 640px) {
+  .micro-objectives button { min-height: 40px; }
+  .micro-observation .micro-viewport { width: min(100%, 300px); }
+}

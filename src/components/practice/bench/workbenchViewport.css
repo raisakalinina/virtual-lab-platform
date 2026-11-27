@@ -1,0 +1,22 @@
+.workbench-viewport { min-width: 0; }
+.workbench-mobile-controls { display: none; }
+
+@media (max-width: 640px) {
+  .workbench-mobile-controls, .workbench-pan { display: flex; align-items: center; gap: .45rem; }
+  .workbench-mobile-controls { justify-content: space-between; margin-bottom: .5rem; }
+  .workbench-mobile-controls button { min-height: 44px; }
+  .workbench-pan button { min-width: 44px; font-size: 1.1rem; }
+  .workbench-viewport[data-expanded='true'] .workbench-window {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid #527785;
+    border-radius: 9px;
+  }
+  .workbench-viewport[data-expanded='true'] .workbench-content { min-width: 630px; }
+  .workbench-content .lab-gesture-bench, .workbench-content .optical-table {
+    min-height: 0;
+    touch-action: pan-x pan-y;
+  }
+  .workbench-content [data-grab], .workbench-content [data-object] { touch-action: none; }
+  .workbench-content .distillation-device, .workbench-content .distillation-slot .trainer-target { touch-action: manipulation; }
+}

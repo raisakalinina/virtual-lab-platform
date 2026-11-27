@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { TrainerOptions } from './TrainerControls'
+import { MobileGuide } from './bench/MobileGuide'
 import { usePracticeNotice } from './PracticeNotice'
 import { EquipmentNotes, ExperimentJournal } from './EquipmentNote'
 import { streakEquipmentInfo, streakJournal } from '../../data/practiceEquipmentInfo'
@@ -9,7 +10,9 @@ import { StreakBenchEquipment, tubeNote } from './StreakBenchEquipment'
 import { appendStrokePoint, center, chamber, createSyntheticColonies, distance, duration, lidRest, loopRest, onAgar,
   type Phase, type Point, type Spot, type Stroke, type Tool } from './streakModel'
 
-type Gesture = { pointer: number; tool: Tool; start: Point; point: Point; moved: boolean }
+import { WorkbenchViewport } from './bench/WorkbenchViewport'
+
+type Gesture = { pointer: number; tool: Tool; start: Point; point: Point; moved: boolean; contact: boolean; offset?: Point }
 
 export function StreakPractice({ onComplete }: { onComplete: () => void }) {
   const [lid, setLid] = useState(true)
@@ -17,6 +20,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
   const [door, setDoor] = useState(false)
   const [phase, setPhase] = useState<Phase>('bench')
   const [strokes, setStrokes] = useState<Stroke[]>([])
+  const [benchJournal, setBenchJournal] = useState<string[]>([])
   const [draft, setDraft] = useState<Stroke[]>([])
   const [drag, setDrag] = useState<{ tool: Tool; point: Point }>()
   const [loopSelected, setLoopSelected] = useState(false)
@@ -73,6 +77,10 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     return () => window.clearInterval(timer)
   }, [phase])
 
+  function logBenchStep(message: string) {
+    setBenchJournal(current => current.includes(message) ? current : [...current, message])
+  }
+
   function coordinates(event: PointerEvent<SVGSVGElement>) {
     const matrix = event.currentTarget.getScreenCTM()
     return matrix && new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse())
@@ -86,6 +94,18 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     const object = element.closest('[data-object]')?.getAttribute('data-object') as Tool | undefined
     if (object === 'loop' && phase === 'bench') {
       setLoopSelected(true)
+      logBenchStep('Петля взята с подставки.')
+      if (event.pointerType === 'touch') {
+        const origin = loopPosition ?? loopRest
+        const offset = { x: point.x - origin.x, y: point.y - origin.y }
+        setLoopPosition(origin)
+        gesture.current = { pointer: event.pointerId, tool: 'loop', start: point, point, moved: false, contact: false, offset }
+        ink.current = []
+        event.currentTarget.setPointerCapture(event.pointerId)
+        setDrag({ tool: 'loop', point })
+        setFeedback('Петля перемещается над столом. Отпустите и проведите по открытой чашке, когда будете готовы к штриху.')
+        return
+      }
       setLoopPosition(point)
       setFeedback(
         rimSeen
@@ -97,7 +117,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     const dishDrawing = object === 'dish' && onAgar(point) && !lid && phase === 'bench'
     if (dishDrawing) {
       if (!loopSelected) { notify('Сначала возьмите петлю со стола.'); return }
-      if (!rimSeen) { notify('Сначала наберите материал с горлышка пробирки.'); return }
+      if (!rimSeen) { notify('Сначала наберите материал с горлышка пробирки. Для этого откройте крышку пробирки, поднесите к горлышку петлю и коснитесь пальцем.'); return }
     }
     const tool = dishDrawing ? 'loop' : object
     if (!tool) return
@@ -106,7 +126,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
       return
     }
     if (tool === 'lid' && atChamber) return
-    gesture.current = { pointer: event.pointerId, tool, start: point, point, moved: false }
+    gesture.current = { pointer: event.pointerId, tool, start: point, point, moved: false, contact: dishDrawing }
     ink.current = []
     if (dishDrawing) {
       appendStrokePoint(ink.current, point)
@@ -131,8 +151,9 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     session.moved ||= distance(point, session.start) > 5
     session.point = point
     setDrag({ tool: session.tool, point })
-    if (session.tool !== 'loop' || lid || phase !== 'bench') return
-    setLoopPosition(point)
+    if (session.tool !== 'loop' || phase !== 'bench') return
+    setLoopPosition(session.offset ? { x: point.x - session.offset.x, y: point.y - session.offset.y } : point)
+    if (!session.contact || lid) return
     appendStrokePoint(ink.current, point, previous)
     setDraft([...ink.current])
   }
@@ -151,14 +172,19 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     }
     const point = coordinates(event) ?? session.point
     if (session.tool === 'lid') {
-      if (session.moved && lid && distance(point, center) > 145) { setLid(false); setFeedback('Чашка открыта.') }
-      else if (session.moved && !lid && distance(point, center) < 95) { setLid(true); setFeedback('Крышка возвращена на чашку.') }
+      if (session.moved && lid && distance(point, center) > 145) { setLid(false); setFeedback('Чашка открыта.'); logBenchStep('Крышка чашки снята.') }
+      else if (session.moved && !lid && distance(point, center) < 95) { setLid(true); setFeedback('Крышка возвращена на чашку.'); logBenchStep('Крышка возвращена на чашку.') }
       return
     }
     if (session.tool === 'loop') {
-      if (event.pointerType === 'touch') setLoopPosition(undefined)
+      const tip = session.offset ? { x: point.x - session.offset.x, y: point.y - session.offset.y } : point
+      if (event.pointerType === 'touch') setLoopPosition(tip)
+      if (!session.contact && session.moved && distance(tip, loopRest) < 28) putLoopDown()
       const finished = lines.filter(line => line.points.length > 1)
-      if (finished.length) setStrokes(current => [...current, ...finished])
+      if (finished.length) {
+        setStrokes(current => [...current, ...finished])
+        logBenchStep('На поверхности чашки появился штрих.')
+      }
       return
     }
     if (!session.moved) return
@@ -190,7 +216,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
   function reset() {
     notify('')
     setLid(true); setDoor(false); setPhase('bench')
-    setStrokes([]); setDraft([]); setDrag(undefined); setLoopSelected(false); setLoopPosition(undefined)
+    setStrokes([]); setBenchJournal([]); setDraft([]); setDrag(undefined); setLoopSelected(false); setLoopPosition(undefined)
     setSpots([]); setProgress(0); setFeedback('')
     setTubeOpen(false); setRimSeen(false)
     gesture.current = undefined
@@ -200,13 +226,33 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
   const dish = drag?.tool === 'dish' && gesture.current?.moved ? drag.point : atChamber ? chamber : center
   const cover = drag?.tool === 'lid' ? drag.point : lid ? dish : lidRest
   const scale = atChamber && drag?.tool !== 'dish' ? .51 : 1
+  const placementHint = phase === 'bench' && strokes.length > 0
+    ? !lid ? 'Когда закончите штрихи, перетащите крышку обратно на чашку.'
+      : door ? 'Возьмитесь за внешний ободок чашки и перетащите её на полку термостата.'
+        : 'Откройте дверцу термостата за ручку. Затем потяните чашку за внешний ободок и перетащите её на полку.'
+    : ''
 
   return <>
+    <MobileGuide>
+      <p>{phase === 'running' ? 'Дождитесь завершения выдержки.' :
+        phase === 'ready' ? 'Откройте дверцу и верните чашку на стол.' :
+        phase === 'inside' ? 'Закройте дверцу термостата.' :
+        inspecting ? 'Рассмотрите результат на чашке.' :
+        placementHint ? placementHint :
+        lid ? 'Перетащите крышку в сторону, чтобы открыть чашку.' :
+        loopSelected ? 'Ведите по чашке с нажатой кнопкой мыши или пальцем (в таком случае перемещайте за ручку, а наносите на чашу за петлю). Отпустите, чтобы закончить штрих.' :
+        'Возьмите петлю за ручку.'}</p>
+      {phase === 'bench' && <button className="secondary mobile-loop-toggle" type="button" aria-pressed={loopSelected}
+        onClick={() => {
+          if (loopSelected) putLoopDown()
+          else { setLoopSelected(true); setLoopPosition(undefined); logBenchStep('Петля взята с подставки.') }
+        }}>{loopSelected ? 'Положить петлю' : 'Взять петлю'}</button>}
+    </MobileGuide>
     <div className="trainer-board optical-board">
       <div className="trainer-stage optical-stage">
-        <svg ref={table} className="optical-table" viewBox="0 0 820 440" aria-label="Интерактивный рабочий стол"
+        <WorkbenchViewport><svg ref={table} className="optical-table" viewBox="0 0 820 440" aria-label="Интерактивный рабочий стол"
           onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
-          onPointerLeave={() => { if (!gesture.current) setLoopPosition(undefined) }}>
+          onPointerLeave={event => { if (!gesture.current && event.pointerType !== 'touch') setLoopPosition(undefined) }}>
           <defs>
             <radialGradient id="optical-amber"><stop stopColor="#ae8d64" /><stop offset="1" stopColor="#6e523a" /></radialGradient>
             <linearGradient id="optical-glass" x2="1" y2="1"><stop stopColor="#c7f7fa" stopOpacity=".3" /><stop offset=".56" stopColor="#83bac3" stopOpacity=".07" /><stop offset="1" stopColor="#b5e4ef" stopOpacity=".28" /></linearGradient>
@@ -254,9 +300,9 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
               <text x="18" y="26" textAnchor="middle">{loopSelected && phase === 'bench' ? 'Положить петлю' : 'Подставка'}</text>
             </g>
             <InoculationLoop at={loopPosition ?? loopRest} selected={loopSelected} highlighted={rimSeen}
-              contact={drag?.tool === 'loop' && onAgar(drag.point)} />
+              contact={gesture.current?.contact === true && drag?.tool === 'loop' && onAgar(drag.point)} />
           </>}
-        </svg>
+        </svg></WorkbenchViewport>
         <EquipmentNotes items={[...streakEquipmentInfo, tubeNote]} />
       </div>
       <div className="trainer-side">
@@ -264,6 +310,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
           <p>{phase === 'ready' ? 'Откройте термостат и верните чашку на стол.' :
             phase === 'running' ? 'Во время выдержки колонии постепенно становятся заметны.' :
             phase === 'inside' ? 'Закройте дверцу за ручку.' :
+            placementHint ? placementHint :
             !lid ? (
               !loopSelected
                 ? 'Возьмите петлю со стола, чтобы начать.'
@@ -271,13 +318,13 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
                   ? 'Откройте пробирку и коснитесь петлёй её горлышка, чтобы набрать материал.'
                   : 'Нажмите на поверхность и ведите петлю. Отпустите, чтобы поднять её и перейти к другому сектору.'
             ) :
-            strokes.length ? 'Откройте термостат за ручку и перетащите закрытую чашку за наружный ободок.' :
+
             'Потяните за поверхность крышки, чтобы снять её, затем проведите петлёй по чашке.'}</p>
           {phase === 'running' && <label className="trainer-meter">Рост {progress}%<progress max={100} value={progress} /></label>}
         </>}
         {inspecting && <><h2>Результат опыта</h2><p>{spots.length ? 'Условные колонии видны вдоль нанесённых штрихов.' : 'Без штрихов чашка осталась пустой.'}</p></>}
         <p className="trainer-feedback" role="status">{feedback}</p>
-        <ExperimentJournal entries={streakJournal.slice(0, journalLength)} />
+        <ExperimentJournal entries={[...benchJournal, ...streakJournal.slice(0, journalLength)]} />
       </div>
     </div>
     <TrainerOptions hint="Тяните за поверхность крышки, чтобы снять её. Для перемещения чашки возьмите её за наружный ободок. Чтобы освободить указатель, нажмите на подставку петли или клавишу Esc." onReset={reset} />

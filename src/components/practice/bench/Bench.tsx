@@ -1,5 +1,7 @@
 import { useRef, useState, type PointerEvent, type ReactNode } from 'react'
 
+import { WorkbenchViewport } from './WorkbenchViewport'
+
 export type Point = { x: number; y: number }
 export type BenchGesture = { id: string; start: Point; point: Point; moved: boolean; startedAt: number }
 
@@ -53,14 +55,14 @@ export function Bench({ label, children, onStart, onMove, onEnd, onCancel }: {
     } else onCancel?.()
   }
 
-  return <svg className="lab-gesture-bench" viewBox="0 0 760 465" aria-label={label}
+  return <WorkbenchViewport><svg className="lab-gesture-bench" viewBox="0 0 760 465" aria-label={label}
     onPointerDown={begin} onPointerMove={update} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}>
     <defs>
       <linearGradient id="bench-glass"><stop stopColor="#b4edf6" stopOpacity=".33" /><stop offset=".44" stopColor="#9ad0df" stopOpacity=".05" /><stop offset="1" stopColor="#9de1ec" stopOpacity=".35" /></linearGradient>
     </defs>
     <path d="M16 400h728m-728 48h728" stroke="#91b7c7" strokeOpacity=".28" strokeWidth="2"/>
     {children(gesture)}
-  </svg>
+  </svg></WorkbenchViewport>
 }
 
 export function Knob({ id, label, at: point, value, min = 0, max = 100, onChange }: {

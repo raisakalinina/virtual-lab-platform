@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ExperimentTools } from './ExperimentTools'
+import { MobileGuide } from './bench/MobileGuide'
 import { usePracticeNotice } from './PracticeNotice'
 import { EquipmentNotes, ExperimentJournal } from './EquipmentNote'
 import { funnelEquipmentInfo } from '../../data/practiceEquipmentInfo'
@@ -56,7 +57,7 @@ export function FunnelExperiment() {
     })
   }
 
-  return <div className="practice-workbench">
+  return <><MobileGuide>Откройте кран. Закройте его, когда граница слоёв подойдёт к носику.</MobileGuide><div className="practice-workbench">
     <figure className="practice-stage">
       <svg viewBox="0 0 440 420" role="img" aria-labelledby="funnel-visual-title">
         <title id="funnel-visual-title">Делительная воронка с бирюзовым нижним и жёлтым верхним слоем</title>
@@ -105,6 +106,6 @@ export function FunnelExperiment() {
       ]} />
       <ExperimentTools hint="Попробуйте закрыть кран, когда в стакане будет от 55 до 60 мл нижнего слоя и граница приблизится к носику." reset={() => setAttempt({ status: 'ready', drained: 0 })} />
     </div>
-  </div>
+  </div></>
 }
 

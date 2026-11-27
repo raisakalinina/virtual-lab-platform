@@ -3,11 +3,14 @@ import { Droplets, Flame, FlaskConical, Thermometer, Waves } from 'lucide-react'
 import { distillationParts, distillationPhases, distillationSlots, equipmentSources } from '../../data/labPractices'
 import { DistillationScene, type SlotId } from './DistillationScene'
 import { draggablePart, DropZone, TrainerOptions } from './TrainerControls'
+import { MobileGuide } from './bench/MobileGuide'
 import { usePracticeNotice } from './PracticeNotice'
 import { EquipmentNote, EquipmentNotes, ExperimentJournal } from './EquipmentNote'
 import { distillationEquipmentInfo } from '../../data/practiceEquipmentInfo'
 
 type Part = keyof typeof distillationParts
+import { WorkbenchViewport } from './bench/WorkbenchViewport'
+
 type Assembly = Partial<Record<SlotId, Part>>
 type Slot = typeof distillationSlots[number]
 
@@ -136,9 +139,10 @@ export function DistillationPractice({ onComplete }: { onComplete: () => void })
   }
 
   return <>
+    <MobileGuide>Перетащите детали на схему. Затем откройте кран и включите нагрев.</MobileGuide>
     <div className="trainer-board distillation-board">
       <div className="trainer-stage">
-        <div className="distillation-setup" aria-label="Места соединения">
+        <WorkbenchViewport><div className="distillation-setup" aria-label="Места соединения">
           <DistillationScene installed={installed} water={water} phase={phase} />
           {phase === -1 && distillationSlots.filter(slot => !installed[slot.id]).map(slot =>
             <div key={slot.id} className="distillation-slot" style={at(positions[slot.id])} data-dist-slot={slot.id}>
@@ -153,7 +157,7 @@ export function DistillationPractice({ onComplete }: { onComplete: () => void })
           <button className="secondary distillation-device" style={at([205, 307])} type="button" onClick={heat}
             disabled={phase !== -1} title="Включить нагрев" aria-label="Включить нагрев"><Flame size={19} /></button>
         </div>
-        <EquipmentNotes items={[
+        </WorkbenchViewport><EquipmentNotes items={[
           { name: 'Кран воды', description: 'Включает поток воды по рубашке холодильника. Поток отводит тепло от пара.' },
           { name: 'Нагреватель', description: 'Нагревает пробу в колбе Вюрца, чтобы образовался пар.' },
         ]} />

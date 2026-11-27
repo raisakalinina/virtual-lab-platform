@@ -136,3 +136,8 @@
 @media (max-width: 930px) { .trainer-board { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) { .trainer-menu { grid-template-columns: minmax(0, 1fr); } }
 
+
+.optical-loop-touch-handle { pointer-events: none; }
+@media (pointer: coarse), (max-width: 640px) {
+  .optical-loop-touch-handle { pointer-events: stroke; touch-action: none; }
+}

@@ -1,0 +1,48 @@
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; gap: .5rem; }
+  .topbar-actions { justify-content: flex-start; }
+  .topbar .secondary, .equipment-shelves .secondary, .trainer-nav .secondary { min-height: 44px; }
+  .mode-picker { max-height: calc(100dvh - 24px); overflow: auto; }
+  .trainer-stage, .trainer-side { padding: .75rem; }
+  .trainer-menu article { padding: .9rem; }
+  .trainer-menu img { max-width: 54px; }
+  .trainer-menu .primary, .practice-actions button, .trainer-options button { min-height: 44px; }
+  .trainer-board, .practice-workbench { min-width: 0; }
+  .titration-fields { grid-template-columns: minmax(0, 1fr); }
+  .titration-fields input { min-height: 44px; }
+  .equipment-tooltip-trigger:not(.distillation-info-button) { min-height: 40px; }
+  .info-switch button { min-height: 44px; }
+  .practice-notice { max-height: 70dvh; overflow: auto; }
+}
+@media (max-width: 390px) {
+  .scene { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info-hero { grid-template-columns: 80px minmax(0, 1fr); gap: .65rem; padding-inline: .7rem 2rem; }
+}
+
+.mobile-practice-guide {
+  display: grid; gap: .35rem; margin-bottom: .65rem; padding: .65rem .75rem;
+  background: #52262e; color: #fff4f3; border: 1px solid #e68a90;
+  border-inline-start-width: 4px; border-radius: 9px; font-size: .95rem; line-height: 1.4;
+}
+.trainer .mobile-practice-guide p { color: #fff4f3; }
+.mobile-practice-guide button, .micro-mobile-choice { display: none; }
+@media (max-width: 640px) {
+  .mobile-practice-guide { position: sticky; top: 0; z-index: 8; font-size: .91rem; }
+  .mobile-practice-guide button { display: flex; min-height: 44px; justify-self: start; }
+  .micro-observation, .microscopy-board, .micro-mobile-choice { scroll-margin-top: 145px; }
+  .micro-mobile-choice { display: grid; gap: .55rem; }
+  .micro-journal-question { display: none; }
+  .micro-mobile-choice button { min-height: 44px; }
+}
+
+.practice-guide-label { color: #ffd5d6; font-size: .88rem; }
+.trainer .micro-cover-control {
+  background: #52262e; color: #fff4f3; border-color: #e68a90; border-inline-start-width: 4px;
+}
+.trainer .micro-cover-control strong { color: #ffd5d6; }
+@media (max-width: 640px) {
+  .workbench-content .distillation-device { width: 44px; height: 44px; }
+  .workbench-content .distillation-device svg { width: 25px; height: 25px; }
+  .workbench-content .distillation-device[aria-pressed] { margin-inline-start: 5px; }
+  .workbench-content .distillation-device:not([aria-pressed]) { margin-top: 5px; }
+}

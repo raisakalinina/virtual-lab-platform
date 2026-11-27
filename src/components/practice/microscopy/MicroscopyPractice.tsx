@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { at, Bench, clamp, distance, type BenchGesture, type Point } from '../bench/Bench'
 import { EquipmentNotes, ExperimentJournal } from '../EquipmentNote'
 import { TrainerOptions } from '../TrainerControls'
+import { MobileGuide } from '../bench/MobileGuide'
 import { usePracticeNotice } from '../PracticeNotice'
 import { CoverSlip, Microscope, MicroscopeSlide, PasteurPipette, StageClamps, WaterSample } from './Microscope'
+import { MicroscopeControls } from './MicroscopeControls'
 import { MicroscopeViewport, type MicroscopeSettings } from './MicroscopeViewport'
 import { createSamples, type Organism } from './MicroorganismEngine'
-import { ExperimentResults, LaboratoryJournal } from './LaboratoryJournal'
+import { ExperimentResults, LaboratoryJournal, OrganismQuestion } from './LaboratoryJournal'
 import './microscopy.css'
 
 const pipetteRest = { x: 332, y: 236 }, slideHome = { x: 204, y: 315 }
@@ -50,6 +52,21 @@ export function MicroscopyPractice({ onComplete }: { onComplete: () => void }) {
   const settingsStart = useRef(defaults)
   const angleStart = useRef(angle)
   const viewport = useRef<SVGSVGElement>(null)
+  const board = useRef<HTMLDivElement>(null)
+  const field = useRef<HTMLDivElement>(null)
+  const choices = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (looking && matchMedia('(max-width: 640px)').matches) field.current?.scrollIntoView({ block: 'start' })
+  }, [looking])
+
+  function answerOrganism(choice: string) {
+    setAnswer(choice)
+    if (selected && !observations.some(item => item.id === selected.id)) {
+      setObservations(current => [...current, selected])
+      log('Объект занесён в журнал наблюдений.')
+    }
+  }
   const [journal, setJournal] = useState<string[]>([])
   const [selected, setSelected] = useState<Organism>()
   const [answer, setAnswer] = useState<string>()
@@ -218,7 +235,15 @@ export function MicroscopyPractice({ onComplete }: { onComplete: () => void }) {
   }
 
   return <>
-    <div className="trainer-board microscopy-board">
+    <MobileGuide>
+      <p>{looking ? 'Коснитесь микроорганизма в поле зрения.' :
+        !amount ? 'Наберите воду пипеткой, потянув ее грушу вверх и нанесите каплю на стекло.' :
+        !covered && !mounted ? 'Ползунком задайте наклон около 45°. Подведите край покровного стекла к капле и плавно опустите.' :
+        !mounted ? 'Перетащите препарат на столик микроскопа.' :
+        'Закройте зажимы, включите лампу и нажмите на окуляр.'}</p>
+      {looking && <button type="button" className="secondary" onClick={() => field.current?.scrollIntoView({ block: 'start' })}>К полю зрения</button>}
+    </MobileGuide>
+    <div className="trainer-board microscopy-board" ref={board}>
       <div className="trainer-stage">
         <Bench label="Стол для приготовления и изучения микропрепарата"
           onStart={gesture => {
@@ -270,34 +295,41 @@ export function MicroscopyPractice({ onComplete }: { onComplete: () => void }) {
             </>
           }}
         </Bench>
+        {amount > 0 && !covered && <label className="micro-cover-control">
+          <span>Наклон покровного стекла <strong>{Math.round(angle)}°</strong></span>
+          <input type="range" min={0} max={75} value={angle} onChange={event => setAngle(Number(event.target.value))} />
+          <span>Установите угол около 45°: сначала коснитесь капли одним краем, затем опустите стекло. Так под ним меньше пузырьков.</span>
+        </label>}
         <EquipmentNotes items={notes} />
       </div>
-      <div className="trainer-side">
+      <div className="trainer-side micro-observation" ref={field}>
         <h2>{looking ? 'Поле зрения' : 'Рабочий порядок'}</h2>
         {looking && illuminated && sampleNumber !== undefined
           ? <><p className="micro-pick-instruction">Нажмите на любой микроорганизм в круглом поле зрения и выберите его группу в журнале ниже.</p>
+            <MicroscopeControls settings={settings} onChange={setSetting} />
             <MicroscopeViewport sample={samples[sampleNumber]} settings={settings} amount={amount} bubbles={bubbles} shifted={shifted}
-            selectedId={selected?.id} onPick={item => { setSelected(item); setAnswer(undefined) }} svgRef={viewport} />
-            <p>Общее увеличение {[40, 100, 400][settings.objective]}×. Винты и револьвер остаются на столе.</p></>
+            selectedId={selected?.id} onPick={item => {
+              setSelected(item); setAnswer(undefined)
+              if (matchMedia('(max-width: 640px)').matches) requestAnimationFrame(() => choices.current?.scrollIntoView({ block: 'nearest' }))
+            }} svgRef={viewport} />
+            <div className="micro-mobile-choice" ref={choices}>
+              {selected && <OrganismQuestion active={selected} answer={answer} onAnswer={answerOrganism} />}
+              <button type="button" className="secondary" onClick={() => board.current?.scrollIntoView({ block: 'start' })}>К настройкам микроскопа</button>
+            </div>
+            <p>Общее увеличение {[40, 100, 400][settings.objective]}×.</p></>
           : <p>{looking ? 'Поле тёмное. Включите лампу.' : !amount
             ? 'Перенесите пипетку к одному из образцов. Потяните за грушу, отпустите, затем повторите движение над стеклом.'
-            : !mounted && !covered ? 'Сначала наклоните покровное стекло за уголок. Перенесите его к капле и плавно опустите.'
+            : !mounted && !covered ? 'Задайте наклон стекла около 45° ползунком или за уголок. Подведите один край к капле и плавно опустите.'
             : !mounted ? 'Перенесите препарат на столик микроскопа.'
             : 'Зафиксируйте стекло, включите лампу и коснитесь окуляра.'}</p>}
         {covered
           ? <p>Потяните за маленькое стекло в центре, чтобы снять его. Чтобы перенести препарат, берите большое стекло за край.</p>
-          : <p>Наклон {Math.round(angle)}°. Потяните за уголок, чтобы наклонить стекло примерно на 45°. Если сначала коснуться капли одним краем и плавно опустить стекло, под ним будет меньше пузырьков воздуха.</p>}
+          : null}
         <ExperimentJournal entries={journal} />
       </div>
     </div>
     {looked && <LaboratoryJournal active={selected} answer={answer} observations={observations}
-      onAnswer={choice => {
-        setAnswer(choice)
-        if (selected && !observations.some(item=>item.id===selected.id)) {
-          setObservations(current=>[...current,selected])
-          log('Объект занесён в журнал наблюдений.')
-        }
-      }} onPhoto={photograph} onFinish={finish} savedCount={photos} />}
+      onAnswer={answerOrganism} onPhoto={photograph} onFinish={finish} savedCount={photos} />}
     {results && sampleNumber !== undefined && <ExperimentResults sample={sampleNumber} issues={results} observations={observations} />}
     <TrainerOptions hint="Ищите объекты при 40×. Винты столика перемещают тот же препарат. После выбора объекта укажите группу в журнале. Для другого образца нажмите «Взять чистое стекло»." onReset={reset} />
   </>
