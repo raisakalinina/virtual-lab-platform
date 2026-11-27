@@ -1,0 +1,22 @@
+.microscopy-board { grid-template-columns: minmax(0, 1.9fr) minmax(255px, 1fr); }
+.micro-viewport { display: block; width: min(100%, 420px); margin-inline: auto; align-self: center; border-radius: 50%; box-shadow: 0 8px 22px #0715219c; }
+.micro-organism { cursor: crosshair; }
+.micro-organism:hover > ellipse:first-child, .micro-organism:focus-visible > ellipse:first-child,
+.micro-organism[aria-pressed='true'] > ellipse:first-child { stroke: #195856; stroke-width: 1.3; stroke-dasharray: 2 3; }
+.trainer .micro-pick-instruction { color: var(--text); font-weight: 650; }
+.micro-removable-cover:hover { stroke: var(--accent); stroke-width: 2; }
+.micro-replace-slide { cursor: pointer; }
+.micro-replace-slide rect { fill: #193946; stroke: #86c2bf; }
+.micro-replace-slide text { fill: #e5f5f4; font-size: 13px; font-weight: 650; pointer-events: none; }
+.micro-replace-slide:is(:hover, :focus-visible) rect { fill: #275461; stroke: #91efdb; stroke-width: 2; }
+.micro-revolver { transition: transform .18s ease-out; }
+.micro-drop { animation: micro-water-drop .38s ease-in both; }
+.micro-prep-inset { animation: micro-inset .18s ease-out; }
+.micro-identification { display: grid; gap: .55rem; }
+.micro-identity { padding: .65rem .8rem; border: 1px solid #4e7782; border-radius: 8px; background: #142e3c; }
+.micro-identity h3 { margin: 0; }
+.micro-identity p { margin: .28rem 0 0; }
+@keyframes micro-water-drop { from { transform: translateY(0); opacity: .85; } to { transform: translateY(23px); opacity: .4; } }
+@keyframes micro-inset { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 850px) { .microscopy-board { grid-template-columns: minmax(0, 1fr); } }
+

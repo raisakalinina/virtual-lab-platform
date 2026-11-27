@@ -1,0 +1,21 @@
+.lab-gesture-bench { width: 100%; max-height: 540px; height: auto; display: block; touch-action: none; user-select: none; }
+.bench-object { cursor: grab; }
+.lab-gesture-bench:active .bench-object { cursor: grabbing; }
+.bench-knob { cursor: ew-resize; }
+.bench-knob:focus-visible, .bench-object:focus-visible { filter: drop-shadow(0 0 4px #91efdb); }
+.titration-board { grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); }
+.titration-inset { display: flex; align-items: center; gap: .75rem; background: #102831; border: 1px solid #496976; padding: .5rem; border-radius: 9px; }
+.pipette-meniscus { width: 105px; flex: none; }
+.titration-scale { display: block; max-height: 310px; width: 105px; margin-inline: auto; background: #183642; border-radius: 8px; }
+.titration-liquid, .titration-cloud { transition: opacity .24s ease-out; }
+.titration-drop { animation: titration-fall .29s ease-in both; }
+.titration-pour { stroke-dasharray: 8 5; animation: trainer-flow .55s linear infinite; }
+.titration-report { margin-top: 1rem; padding: 1rem; border: 1px solid #486471; border-radius: 12px; background: #132635; }
+.titration-report p { margin-block: .55rem; }
+.titration-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; margin-block: .7rem; }
+.titration-fields label { display: grid; gap: .3rem; color: var(--muted); }
+.titration-fields input { min-width: 0; font: inherit; color: var(--text); background: #102430; border: 1px solid #658693; border-radius: 7px; padding: .45rem; }
+.titration-fields input[aria-invalid] { border-color: #ffc48d; }
+@keyframes titration-fall { from { transform: translateY(0); opacity: .95; } to { transform: translateY(57px); opacity: 0; } }
+@media (max-width: 850px) { .titration-board { grid-template-columns: minmax(0, 1fr); } }
+

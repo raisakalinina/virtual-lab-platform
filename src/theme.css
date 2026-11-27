@@ -1,0 +1,12 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  --text: #edf7fa;
+  --muted: #b6cbd4;
+  --accent: #91efdb;
+  --line: #345160;
+  color: var(--text);
+  background: radial-gradient(ellipse at 50% 18%, #1c3545 0%, #101e2a 60%, #0c1823 100%);
+  min-height: 100%;
+}
+
