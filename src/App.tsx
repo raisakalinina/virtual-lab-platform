@@ -6,7 +6,20 @@ import { EquipmentInfoPanel } from './components/EquipmentInfoPanel'
 import { Modal } from './components/Modal'
 import { LabTrainer } from './components/practice/LabTrainer'
 
+import { readTheme, ThemePicker, themeKey } from './components/ThemePicker'
+
+const authors = 'Калинина Мария, Кочегарова Маргарита'
+const group = 'ВЕТ-25-17'
+const assignment = 'СРС по лабораторному делу'
+
 export function App() {
+  const [theme, setTheme] = useState(readTheme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try { localStorage.setItem(themeKey, theme) } catch { /* Storage may be blocked. */ }
+  }, [theme])
+
   const [shelf, setShelf] = useState<EquipmentShelf>('main')
   const [practicing, setPracticing] = useState(false)
   const [modal, setModal] = useState<'welcome' | 'help' | null>('welcome')
@@ -39,6 +52,7 @@ export function App() {
             setPracticing(true)
           }}><Microscope size={18} aria-hidden="true" /> Лабораторная практика</button>
         </div>
+        <ThemePicker theme={theme} onChange={setTheme} />
         <button className="secondary" onClick={() => setModal('help')}><CircleHelp size={18} /> Как пользоваться?</button>
       </div>
     </header>
@@ -59,10 +73,18 @@ export function App() {
         selected={selection?.item.id} onSelect={select} />
       </>}
     </main>
+    <footer className="site-credit">
+      <span>© {authors}, группа {group}</span>
+      <span>{assignment}</span>
+    </footer>
     {selection && <EquipmentInfoPanel key={selection.item.id} item={selection.item} anchor={selection.anchor}
       onClose={() => { setSelection(null); selection.anchor.focus() }} />}
     {modal && <Modal key={modal} help={modal === 'help'} onClose={() => setModal(null)} onChoose={setPracticing}>
-      {modal === 'welcome' ? <p>Выберите, с чего начать. Переключить режим можно в верхнем меню.</p>
+      {modal === 'welcome' ? <>
+        <div className="welcome-credit"><strong>{assignment}</strong><p>{authors}. Группа {group}.</p></div>
+        <p>Выберите, с чего начать. Режим можно поменять в верхнем меню.</p>
+        <ThemePicker theme={theme} onChange={setTheme} />
+      </>
         : practicing
           ? <p>Выберите опыт и выполните задание на виртуальном столе. Если нужна подсказка, откройте её под заданием. Кнопка «Попробовать снова» возвращает опыт к началу.</p>
           : <p>Выберите полку. Нажмите на предмет, чтобы открыть карточку.</p>}
