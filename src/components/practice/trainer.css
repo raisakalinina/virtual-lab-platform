@@ -139,5 +139,6 @@
 
 .optical-loop-touch-handle { pointer-events: none; }
 @media (pointer: coarse), (max-width: 640px) {
-  .optical-loop-touch-handle { pointer-events: stroke; touch-action: none; }
+  .workbench-content .streak-table { touch-action: none; }
+  .optical-loop[data-selected='false'] .optical-loop-touch-handle { pointer-events: stroke; }
 }

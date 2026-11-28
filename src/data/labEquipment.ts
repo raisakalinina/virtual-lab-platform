@@ -22,7 +22,13 @@ export interface LabEquipment {
   safetyRules: string
   image: string
   cardImage?: string
-  alternateImage?: { src: string; label: string }
+  cardImageCaption?: string
+  alternateImage?: {
+    src: string
+    label: string
+    caption?: string
+    details?: Pick<LabEquipment, 'name' | 'shortDescription' | 'purpose' | 'structure' | 'workingPrinciple' | 'application'>
+  }
   shelf?: EquipmentShelf
   video?: string
   poster?: string
@@ -31,17 +37,6 @@ export interface LabEquipment {
 }
 
 export const labEquipment: LabEquipment[] = [
-  {
-    id: 'separatory-funnel', name: 'Делительная воронка',
-    image: '/images/separatory-funnel.svg',
-    shortDescription: 'Стеклянный сосуд с краном для разделения несмешивающихся жидкостей.',
-    purpose: 'Разделение фаз и жидкостная экстракция.',
-    structure: 'Корпус, верхняя пробка, кран и узкий сливной носик.',
-    workingPrinciple: 'После отстаивания более плотная жидкость образует нижний слой. Его выпускают через кран, наблюдая за границей фаз.',
-    application: 'Выделение органической фазы при подготовке экстракта к анализу.',
-    safetyRules: 'Закрепляйте воронку на штативе. При работе с летучими растворителями сбрасывайте давление в вытяжном шкафу, направляя носик от людей.',
-    position: { x: 15, y: 70 }, scale: 1.05,
-  },
   {
     id: 'desiccator', name: 'Эксикатор',
     image: '/images/desiccator.svg',
@@ -57,6 +52,7 @@ export const labEquipment: LabEquipment[] = [
   {
     id: 'liebig-condenser', name: 'Холодильник Либиха',
     image: '/images/liebig-condenser.svg',
+    cardImage: '/images/photos/liebig-condenser.png',
     shortDescription: 'Прямоточный водяной холодильник для конденсации паров.',
     purpose: 'Охлаждение пара и перевод его в жидкую фазу.',
     structure: 'Внутренняя трубка для пара окружена водяной рубашкой с двумя штуцерами.',
@@ -68,6 +64,7 @@ export const labEquipment: LabEquipment[] = [
   {
     id: 'kipp-apparatus', name: 'Аппарат Киппа',
     image: '/images/kipp-apparatus.svg',
+    cardImage: '/images/photos/kipp-apparatus.webp',
     shortDescription: 'Трёхкамерный стеклянный прибор для получения газа по мере необходимости.',
     purpose: 'Получение небольших объёмов газа в лаборатории.',
     structure: 'Три сообщающиеся камеры и газоотвод с краном.',

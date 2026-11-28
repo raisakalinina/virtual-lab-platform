@@ -27,7 +27,7 @@ export function Incubator({ open, phase, progress, onToggle }: {
       <rect x={open ? 551 : 729} y="205" width="32" height="76" rx="8" fill="transparent" />
       <rect x={open ? 562 : 740} y="220" width="10" height="45" rx="4" fill="#bedde1" />
     </g>
-    <text x="676" y="369" textAnchor="middle" fill="#c4e0e5" fontSize="14">Ручка термостата</text>
+    <text x="676" y="369" textAnchor="middle" fill="#c4e0e5" fontSize="14">Термостат</text>
   </g>
 }
 

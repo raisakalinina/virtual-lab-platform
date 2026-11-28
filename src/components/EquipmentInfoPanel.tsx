@@ -20,7 +20,9 @@ export function EquipmentInfoPanel({ item, anchor, onClose }: {
   const [showAlternate, setShowAlternate] = useState(false)
   const photo = showAlternate ? item.alternateImage : undefined
   const image = photo?.src ?? item.cardImage ?? item.image
-  const imageLabel = photo?.label ?? item.name
+  const details = { ...item, ...photo?.details }
+  const caption = photo ? photo.caption : item.cardImageCaption
+  const imageLabel = caption ?? photo?.label ?? item.name
   const preview = useRef<HTMLDialogElement>(null)
   const panel = useRef<HTMLElement>(null)
   const [position, setPosition] = useState<CSSProperties>({})
@@ -61,7 +63,11 @@ export function EquipmentInfoPanel({ item, anchor, onClose }: {
         <img src={image} alt="" />
         <span className="info-image-zoom"><Maximize2 size={15} aria-hidden="true" /></span>
       </button>
-      <div><h2 id="equipment-title">{item.name}</h2><p>{item.shortDescription}</p></div>
+      <div>
+        <h2 id="equipment-title">{details.name}</h2>
+        <p>{details.shortDescription}</p>
+        {caption && <p><small>{caption}</small></p>}
+      </div>
     </div>
     <div className="info-switch" role="group" aria-label="Разделы карточки">
       <button aria-pressed={!video} onClick={() => setVideo(false)}><BookOpen size={17} /> Теория</button>
@@ -73,7 +79,7 @@ export function EquipmentInfoPanel({ item, anchor, onClose }: {
     </div>}
     <div className="info-content">
       {video ? <VideoPlayer item={item} /> : theory.map(([key, title], index) =>
-        <details key={key} open={index === 0 || undefined}><summary>{title}</summary><p>{item[key]}</p></details>)}
+        <details key={key} open={index === 0 || undefined}><summary>{title}</summary><p>{details[key]}</p></details>)}
     </div>
     <dialog ref={preview} className="equipment-image-preview" aria-label={imageLabel}
       onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }}

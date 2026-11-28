@@ -88,7 +88,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
 
   function begin(event: PointerEvent<SVGSVGElement>) {
     const element = event.target as Element
-    if (gesture.current || !event.isPrimary || event.button !== 0 || element.closest('.optical-door')) return
+    if (gesture.current || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0) || element.closest('.optical-door')) return
     const point = coordinates(event)
     if (!point) return
     const object = element.closest('[data-object]')?.getAttribute('data-object') as Tool | undefined
@@ -96,6 +96,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
       setLoopSelected(true)
       logBenchStep('Петля взята с подставки.')
       if (event.pointerType === 'touch') {
+        event.preventDefault()
         const origin = loopPosition ?? loopRest
         const offset = { x: point.x - origin.x, y: point.y - origin.y }
         setLoopPosition(origin)
@@ -250,7 +251,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     </MobileGuide>
     <div className="trainer-board optical-board">
       <div className="trainer-stage optical-stage">
-        <WorkbenchViewport><svg ref={table} className="optical-table" viewBox="0 0 820 440" aria-label="Интерактивный рабочий стол"
+        <WorkbenchViewport><svg ref={table} className="optical-table streak-table" viewBox="0 0 820 440" aria-label="Интерактивный рабочий стол"
           onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
           onPointerLeave={event => { if (!gesture.current && event.pointerType !== 'touch') setLoopPosition(undefined) }}>
           <defs>
