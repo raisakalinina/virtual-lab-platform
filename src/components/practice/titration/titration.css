@@ -2,10 +2,23 @@
 .bench-object { cursor: grab; }
 .lab-gesture-bench:active .bench-object { cursor: grabbing; }
 .bench-knob { cursor: ew-resize; }
-.bench-knob:focus-visible, .bench-object:focus-visible { filter: drop-shadow(0 0 4px #91efdb); }
+.titration-stopcock { cursor: pointer; }
+.titration-stopcock:focus-visible, .bench-knob:focus-visible, .bench-object:focus-visible { filter: drop-shadow(0 0 4px #91efdb); }
 .titration-board { grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); }
 .titration-inset { display: flex; align-items: center; gap: .75rem; background: #102831; border: 1px solid #496976; padding: .5rem; border-radius: 9px; }
-.pipette-meniscus { width: 105px; flex: none; }
+.titration-workbench { position: relative; }
+.titration-pipette-overlay {
+  position: absolute; z-index: 2; inset-block-start: 12%; inset-inline-end: .5rem;
+  max-inline-size: min(44%, 13rem); gap: .35rem; pointer-events: none;
+  box-shadow: 0 4px 16px #0005;
+}
+.titration-pipette-overlay strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.titration-pipette-overlay p { margin: .15rem 0 0; font-size: .8rem; line-height: 1.25; }
+.pipette-meniscus { width: clamp(38px, 12vw, 68px); flex: none; }
+.titration-board .titration-workflow-hint {
+  padding: .7rem .8rem; border-inline-start: 3px solid var(--accent); border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text);
+}
 .titration-scale { display: block; max-height: 310px; width: 105px; margin-inline: auto; background: #183642; border-radius: 8px; }
 .titration-liquid, .titration-cloud { transition: opacity .24s ease-out; }
 .titration-drop { animation: titration-fall .29s ease-in both; }
@@ -19,3 +32,25 @@
 @keyframes titration-fall { from { transform: translateY(0); opacity: .95; } to { transform: translateY(57px); opacity: 0; } }
 @media (max-width: 850px) { .titration-board { grid-template-columns: minmax(0, 1fr); } }
 
+
+.titration-touch-target { pointer-events: none; }
+@media (any-pointer: coarse), (max-width: 640px) {
+  .titration-touch-target { pointer-events: fill; }
+}
+.titration-readings {
+  display: grid; gap: .35rem; margin: .55rem 0; padding: .65rem .8rem;
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.titration-readings > div { display: flex; justify-content: space-between; gap: .65rem; }
+.titration-readings dd { margin: 0; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.titration-record-controls { display: grid; gap: .35rem; margin-bottom: .55rem; }
+.titration-record-controls > button { justify-self: start; }
+@media (max-width: 640px) {
+  .titration-record-controls > button { min-height: 44px; }
+  .titration-report-anchor { scroll-margin-block-start: 7rem; }
+}
+.titration-initial-record:disabled { opacity: .55; }
+@media (max-width: 640px) {
+  .titration-record-controls > .titration-initial-record { display: none; }
+  .titration-record-controls:has(> .titration-initial-record) { display: none; }
+}

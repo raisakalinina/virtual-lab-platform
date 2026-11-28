@@ -1,12 +1,11 @@
 .practice { padding-block: clamp(20px, 4vh, 44px); }
 .practice-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.15rem; }
 .practice-switch, .practice-actions, .practice-key { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
-.practice-switch button[aria-pressed='true'], .topbar-actions button[aria-pressed='true'] {
+.practice-switch button[aria-pressed='true'] {
   border-color: #77bcb9;
   background: #214550;
   color: var(--accent);
 }
-.topbar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
 .practice-workbench {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -62,9 +61,5 @@
   .practice-workbench { grid-template-columns: minmax(0, 1fr); }
   .practice-stage > svg { max-height: 38vh; }
   .practice-controls .practice-feedback:empty { min-height: 0; }
-}
-@media (max-width: 420px) {
-  .topbar { flex-wrap: wrap; }
-  .topbar-actions { justify-content: flex-start; }
 }
 

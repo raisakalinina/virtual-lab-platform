@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { at, Bench, clamp, distance, type BenchGesture, type Point } from '../bench/Bench'
 import { EquipmentNotes, ExperimentJournal } from '../EquipmentNote'
 import { TrainerOptions } from '../TrainerControls'
@@ -55,6 +55,10 @@ export function MicroscopyPractice({ onComplete }: { onComplete: () => void }) {
   const board = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLDivElement>(null)
   const choices = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    board.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }, [])
 
   useEffect(() => {
     if (looking && matchMedia('(max-width: 640px)').matches) field.current?.scrollIntoView({ block: 'start' })
@@ -245,7 +249,7 @@ export function MicroscopyPractice({ onComplete }: { onComplete: () => void }) {
     </MobileGuide>
     <div className="trainer-board microscopy-board" ref={board}>
       <div className="trainer-stage">
-        <Bench label="Стол для приготовления и изучения микропрепарата"
+        <Bench captureTouch label="Стол для приготовления и изучения микропрепарата"
           onStart={gesture => {
             settingsStart.current = settings; angleStart.current = angle
             if (gesture.id === 'rubber-bulb') setSqueeze(.16)
@@ -277,7 +281,7 @@ export function MicroscopyPractice({ onComplete }: { onComplete: () => void }) {
               {!covered && <CoverSlip point={cover} angle={angle} />}
               {removingCover && <CoverSlip point={move(gesture, 'remove-cover', coverPosition)} angle={45} />}
               <g transform={at(move(gesture, 'paper', paperHome))} className="bench-object" data-grab="paper">
-                <title>Фильтровальная бумага</title><path d="M-29-21h58v42h-58Z" fill="#e4e9d9" stroke="#f8fff1" />
+                <title>Фильтровальная бумага</title><rect className="micro-touch-target" x="-37" y="-28" width="74" height="56" rx="8" fill="transparent" /><path d="M-29-21h58v42h-58Z" fill="#e4e9d9" stroke="#f8fff1" />
                 <path d="M-23-15h46m-46 5h46m-46 5h46m-46 5h46m-46 5h46m-46 5h46m-46 5h46" stroke="#84968a" opacity=".35" />
                 <text y="42" textAnchor="middle" fill="#d6e9e9" fontSize="12">Фильтровальная бумага</text>
               </g>

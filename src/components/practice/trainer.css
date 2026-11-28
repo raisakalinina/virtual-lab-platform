@@ -59,6 +59,8 @@
 .practice-notice button { pointer-events: auto; flex: none; }
 .practice-notice[data-kind='result'] { border-color: #8fd9d0; background: #173745; color: #e5fcf8; }
 .practice-notice[data-kind='result'] svg { color: #8fd9d0; }
+.practice-notice[data-kind='hint'] { border-color: #f4a8d0; background: #48243c; color: #fff0fa; }
+.practice-notice[data-kind='hint'] svg { color: #f4a8d0; }
 .practice-notice-message strong { display: block; margin-bottom: .35rem; font-size: 1.2rem; }
 .distillation-setup { position: relative; max-width: 816px; margin-inline: auto; }
 .distillation-setup .trainer-diagram { height: auto; max-height: none; }
@@ -137,8 +139,13 @@
 @media (max-width: 620px) { .trainer-menu { grid-template-columns: minmax(0, 1fr); } }
 
 
-.optical-loop-touch-handle { pointer-events: none; }
-@media (pointer: coarse), (max-width: 640px) {
-  .workbench-content .streak-table { touch-action: none; }
+.optical-loop-touch-handle, .optical-loop-touch-tip, .micro-touch-target { pointer-events: none; }
+@media (any-pointer: coarse), (max-width: 640px) {
   .optical-loop[data-selected='false'] .optical-loop-touch-handle { pointer-events: stroke; }
+  .optical-loop[data-selected='false'] .optical-loop-touch-tip,
+  .micro-touch-target { pointer-events: fill; }
+}
+
+@media (any-pointer: coarse) {
+  .optical-loop[data-selected='true'] .optical-loop-touch-handle { pointer-events: stroke; }
 }

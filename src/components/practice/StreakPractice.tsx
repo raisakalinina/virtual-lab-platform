@@ -14,6 +14,10 @@ import { WorkbenchViewport } from './bench/WorkbenchViewport'
 
 type Gesture = { pointer: number; tool: Tool; start: Point; point: Point; moved: boolean; contact: boolean; offset?: Point }
 
+const loopDockRadius = 60
+const loopDepartureRadius = 80
+const loopStandCenter = { x: loopRest.x + 18, y: loopRest.y + 5 }
+
 export function StreakPractice({ onComplete }: { onComplete: () => void }) {
   const [lid, setLid] = useState(true)
   const notify = usePracticeNotice()
@@ -32,6 +36,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
   const [feedback, setFeedback] = useState('')
   const table = useRef<SVGSVGElement>(null)
   const gesture = useRef<Gesture>()
+  const loopAwayFromStand = useRef(false)
   const ink = useRef<Stroke[]>([])
   const started = useRef(0)
   const growthTarget = useRef<Spot[]>([])
@@ -49,6 +54,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
       setDrag(undefined)
       if (table.current?.hasPointerCapture(session.pointer)) table.current.releasePointerCapture(session.pointer)
     }
+    loopAwayFromStand.current = false
     setLoopSelected(false)
     setLoopPosition(undefined)
     setFeedback('Петля на подставке. Её можно снова взять.')
@@ -137,13 +143,20 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     setDrag({ tool, point })
   }
 
+  function moveRaisedLoop(tip: Point) {
+    const gap = distance(tip, loopStandCenter)
+    if (gap > loopDepartureRadius) loopAwayFromStand.current = true
+    if (loopAwayFromStand.current && gap <= loopDockRadius) putLoopDown()
+    else setLoopPosition(tip)
+  }
+
   function move(event: PointerEvent<SVGSVGElement>) {
     const point = coordinates(event)
     if (!point) return
     const session = gesture.current
     if (!session) {
       if (loopSelected && phase === 'bench' && event.pointerType !== 'touch') {
-        setLoopPosition(point)
+        moveRaisedLoop(point)
       }
       return
     }
@@ -153,8 +166,13 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     session.point = point
     setDrag({ tool: session.tool, point })
     if (session.tool !== 'loop' || phase !== 'bench') return
-    setLoopPosition(session.offset ? { x: point.x - session.offset.x, y: point.y - session.offset.y } : point)
-    if (!session.contact || lid) return
+    const tip = session.offset ? { x: point.x - session.offset.x, y: point.y - session.offset.y } : point
+    if (!session.contact) {
+      if (session.moved) moveRaisedLoop(tip)
+      return
+    }
+    setLoopPosition(tip)
+    if (lid) return
     appendStrokePoint(ink.current, point, previous)
     setDraft([...ink.current])
   }
@@ -179,8 +197,8 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     }
     if (session.tool === 'loop') {
       const tip = session.offset ? { x: point.x - session.offset.x, y: point.y - session.offset.y } : point
-      if (event.pointerType === 'touch') setLoopPosition(tip)
-      if (!session.contact && session.moved && distance(tip, loopRest) < 28) putLoopDown()
+      if (!session.contact && distance(point, session.start) > 5) moveRaisedLoop(tip)
+      else if (event.pointerType === 'touch') setLoopPosition(tip)
       const finished = lines.filter(line => line.points.length > 1)
       if (finished.length) {
         setStrokes(current => [...current, ...finished])
@@ -215,6 +233,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
   }
 
   function reset() {
+    loopAwayFromStand.current = false
     notify('')
     setLid(true); setDoor(false); setPhase('bench')
     setStrokes([]); setBenchJournal([]); setDraft([]); setDrag(undefined); setLoopSelected(false); setLoopPosition(undefined)
@@ -241,7 +260,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
         inspecting ? 'Рассмотрите результат на чашке.' :
         placementHint ? placementHint :
         lid ? 'Перетащите крышку в сторону, чтобы открыть чашку.' :
-        loopSelected ? 'Ведите по чашке с нажатой кнопкой мыши или пальцем (в таком случае перемещайте за ручку, а наносите на чашу за петлю). Отпустите, чтобы закончить штрих.' :
+        loopSelected ? <>Ведите по чашке с нажатой кнопкой мыши или пальцем (в таком случае <strong>перемещайте за ручку</strong>, а наносите на чашу за петлю). Отпустите, чтобы закончить штрих.</> :
         'Возьмите петлю за ручку.'}</p>
       {phase === 'bench' && <button className="secondary mobile-loop-toggle" type="button" aria-pressed={loopSelected}
         onClick={() => {
@@ -251,7 +270,7 @@ export function StreakPractice({ onComplete }: { onComplete: () => void }) {
     </MobileGuide>
     <div className="trainer-board optical-board">
       <div className="trainer-stage optical-stage">
-        <WorkbenchViewport><svg ref={table} className="optical-table streak-table" viewBox="0 0 820 440" aria-label="Интерактивный рабочий стол"
+        <WorkbenchViewport captureTouch><svg ref={table} className="optical-table" viewBox="0 0 820 440" aria-label="Интерактивный рабочий стол"
           onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
           onPointerLeave={event => { if (!gesture.current && event.pointerType !== 'touch') setLoopPosition(undefined) }}>
           <defs>

@@ -27,32 +27,32 @@ export function BuretteScale({ level, zoom = false }: { level: number; zoom?: bo
 
 export function Burette({ point, level, air }: { point: Point; level: number; air: number }) {
   return <g transform={at(point)} data-grab="burette" className="bench-object">
-    <title>Бюретка</title><rect x="-20" y="-11" width="64" height="255" fill="transparent" />
+    <title>Бюретка</title><rect className="titration-touch-target" x="-38" y="-16" width="90" height="283" rx="9" fill="transparent" /><rect x="-20" y="-11" width="64" height="255" fill="transparent" />
     <BuretteScale level={level} />
     <path d="M-5 221v23l5 19 5-19v-23" fill={air > .01 ? 'url(#bench-glass)' : '#66cbd3'} stroke={glass} strokeWidth="2" />
     {air > .01 && level > 0 && <circle cy="236" r="3" fill="none" stroke="#fff" />}
   </g>
 }
 
-export function BuretteStopcock({ point, valve, onValve }: { point: Point; valve: number; onValve: (next: number) => void }) {
-  return <g transform={at(point)} data-grab="valve" className="bench-knob" role="slider" tabIndex={0}
-    aria-label="Открытие крана бюретки" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(valve)}
-    onKeyDown={event => {
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home') {
+export function BuretteStopcock({ point, open, onToggle }: { point: Point; open: boolean; onToggle: () => void }) {
+  return <g transform={at(point)} className="titration-stopcock" role="button" tabIndex={0}
+    aria-label="Кран бюретки" aria-pressed={open}
+    onClick={onToggle} onKeyDown={event => {
+      if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault()
-        onValve(event.key === 'Home' ? 0 : clamp(valve + (event.key === 'ArrowRight' ? 5 : -5), 0, 100))
+        if (!event.repeat) onToggle()
       }
     }}>
-    <title>Поверните кран. Стрелки регулируют скорость, Home закрывает кран.</title>
-    <circle r="24" fill="transparent" />
-    <path d="M-19 0h38" stroke="#d7ab69" strokeWidth="8" strokeLinecap="round" transform={`rotate(${valve * .9})`} />
+    <title>{open ? 'Нажмите, чтобы закрыть кран' : 'Нажмите, чтобы открыть кран'}</title>
+    <circle r="24" fill="transparent" /><circle className="titration-touch-target" r="40" fill="transparent" />
+    <path d="M-19 0h38" stroke="#d7ab69" strokeWidth="8" strokeLinecap="round" transform={open ? 'rotate(90)' : undefined} />
     <circle r="5" fill="#fff3c8" />
   </g>
 }
 
 export function VolumetricPipette({ point, fitted, volume }: { point: Point; fitted: boolean; volume: number }) {
   return <g transform={at(point)} className="bench-object">
-    <g data-grab="pipette"><title>Пипетка Мора</title><path d="M-13-104h26v108h-26Z" fill="transparent"/>
+    <g data-grab="pipette"><title>Пипетка Мора</title><rect className="titration-touch-target" x="-37" y="-107" width="74" height="115" rx="9" fill="transparent" /><path d="M-13-104h26v108h-26Z" fill="transparent"/>
       <path d="M-4-102h8v29Q19-62 10-40L4-32v21L0 0l-4-11v-21l-6-8q-9-22 6-33Z" fill="url(#bench-glass)" stroke={glass} strokeWidth="2" />
       <ellipse cy="-53" rx="9" ry={Math.min(15, volume / 2.4)} fill="#87d7e9" opacity={volume ? .8 : 0} />
       <path d="M-6-81H6" stroke="#edb993" strokeWidth="2"/></g>
@@ -62,7 +62,7 @@ export function VolumetricPipette({ point, fitted, volume }: { point: Point; fit
 
 export function PipetteFiller({ point }: { point: Point }) {
   return <g transform={at(point)} data-grab="bulb" className="bench-object">
-    <title>Груша для пипетки</title><ellipse rx="16" ry="19" fill="#ba786f" stroke="#ffe1ce" strokeWidth="2" />
+    <title>Груша для пипетки</title><ellipse className="titration-touch-target" cy="2" rx="32" ry="32" fill="transparent" /><ellipse rx="16" ry="19" fill="#ba786f" stroke="#ffe1ce" strokeWidth="2" />
     <path d="M-5 17h10v10h-10Z" fill="#8b574f" />
   </g>
 }
@@ -82,7 +82,7 @@ const flaskOutline = 'M-12 0h24v31l37 59q4 10-7 10h-84q-11 0-7-10l37-59Z'
 export function ErlenmeyerFlask({ point, state, swirling }: { point: Point; state: TitrationState; swirling: number }) {
   const total = state.acidVolume + state.baseInFlask
   return <g transform={at(point)} data-grab="flask" className="bench-object">
-    <title>Колба Эрленмейера</title>
+    <title>Колба Эрленмейера</title><rect className="titration-touch-target" x="-39" y="-6" width="78" height="104" rx="10" fill="transparent" />
     <defs><clipPath id="titration-flask"><path d={flaskOutline} /></clipPath></defs>
     <path d={flaskOutline} fill="url(#bench-glass)" stroke={glass} strokeWidth="2" />
     {total > 0 && <g clipPath="url(#titration-flask)">
@@ -110,7 +110,7 @@ export function Bottle({ id, point, label, color, tilted }: {
   id: string; point: Point; label: string; color: string; tilted?: boolean
 }) {
   return <g transform={at(point)} data-grab={id} className="bench-object">
-    <title>{label}</title><g transform={tilted ? 'rotate(-44 -10 -52)' : undefined}>
+    <title>{label}</title><rect className="titration-touch-target" x="-35" y="-72" width="70" height="77" rx="9" fill="transparent" /><g transform={tilted ? 'rotate(-44 -10 -52)' : undefined}>
       <path d="M-11-61h22v13q16 6 16 20v23q0 5-6 5h-42q-6 0-6-5v-23q0-14 16-20Z" fill="url(#bench-glass)" stroke={glass} strokeWidth="2" />
       <rect x="-23" y="-24" width="46" height="20" rx="5" fill={color} opacity=".5" />
       <rect x="-14" y="-66" width="28" height="10" rx="3" fill="#466f80" stroke="#a9c7ce" />
@@ -121,7 +121,7 @@ export function Bottle({ id, point, label, color, tilted }: {
 
 export function IndicatorDropper({ point }: { point: Point }) {
   return <g transform={at(point)} data-grab="indicator" className="bench-object">
-    <title>Фенолфталеин</title>
+    <title>Фенолфталеин</title><rect className="titration-touch-target" x="-28" y="-72" width="56" height="79" rx="9" fill="transparent" />
     <path d="M-9-51H9l4 8v39q0 4-5 4h-16q-5 0-5-4v-39Z" fill="#63829d" stroke={glass} />
     <path d="M-5-51v-8q5-13 10 0v8" fill="#bfa3c2" stroke={glass} />
     <text y="-19" textAnchor="middle" fill="#fff" fontSize="9">ФФ</text>

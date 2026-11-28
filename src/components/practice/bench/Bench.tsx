@@ -9,8 +9,8 @@ export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 export const at = (p: Point) => `translate(${p.x} ${p.y})`
 
-export function Bench({ label, children, onStart, onMove, onEnd, onCancel }: {
-  label: string; children: (gesture?: BenchGesture) => ReactNode
+export function Bench({ label, children, onStart, onMove, onEnd, onCancel, captureTouch = false }: {
+  label: string; captureTouch?: boolean; children: (gesture?: BenchGesture) => ReactNode
   onStart?: (gesture: BenchGesture) => void; onMove?: (gesture: BenchGesture) => void
   onEnd: (gesture: BenchGesture) => void; onCancel?: () => void
 }) {
@@ -23,7 +23,7 @@ export function Bench({ label, children, onStart, onMove, onEnd, onCancel }: {
   }
 
   function begin(event: PointerEvent<SVGSVGElement>) {
-    if (active.current || !event.isPrimary || event.button !== 0) return
+    if (active.current || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return
     const id = (event.target as Element).closest('[data-grab]')?.getAttribute('data-grab')
     const point = locate(event)
     if (!id || !point) return
@@ -55,7 +55,7 @@ export function Bench({ label, children, onStart, onMove, onEnd, onCancel }: {
     } else onCancel?.()
   }
 
-  return <WorkbenchViewport><svg className="lab-gesture-bench" viewBox="0 0 760 465" aria-label={label}
+  return <WorkbenchViewport captureTouch={captureTouch}><svg className="lab-gesture-bench" viewBox="0 0 760 465" aria-label={label}
     onPointerDown={begin} onPointerMove={update} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}>
     <defs>
       <linearGradient id="bench-glass"><stop stopColor="#b4edf6" stopOpacity=".33" /><stop offset=".44" stopColor="#9ad0df" stopOpacity=".05" /><stop offset="1" stopColor="#9de1ec" stopOpacity=".35" /></linearGradient>

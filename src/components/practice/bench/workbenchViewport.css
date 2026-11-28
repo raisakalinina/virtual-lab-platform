@@ -1,5 +1,25 @@
 .workbench-viewport { min-width: 0; }
-.workbench-mobile-controls { display: none; }
+.workbench-mobile-controls, .workbench-scroll-hint { display: none; }
+
+.workbench-viewport[data-capture-touch='true'] .workbench-window,
+.workbench-viewport[data-capture-touch='true'] .workbench-content,
+.workbench-viewport[data-capture-touch='true'] .workbench-content :is(.optical-table, .lab-gesture-bench) {
+  touch-action: none;
+}
+
+@media (any-pointer: coarse) {
+  .workbench-scroll-hint {
+    display: grid;
+    align-content: center;
+    min-height: 44px;
+    margin: .25rem 0 0;
+    padding: 0 .75rem;
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+    touch-action: pan-y;
+  }
+}
 
 @media (max-width: 640px) {
   .workbench-mobile-controls, .workbench-pan { display: flex; align-items: center; gap: .45rem; }

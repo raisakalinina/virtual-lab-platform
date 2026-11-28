@@ -5,6 +5,7 @@ import { LaboratoryScene } from './components/LaboratoryScene'
 import { EquipmentInfoPanel } from './components/EquipmentInfoPanel'
 import { Modal } from './components/Modal'
 import { LabTrainer } from './components/practice/LabTrainer'
+import type { PracticeId } from './data/labPractices'
 
 import { readTheme, ThemePicker, themeKey } from './components/ThemePicker'
 
@@ -22,6 +23,7 @@ export function App() {
 
   const [shelf, setShelf] = useState<EquipmentShelf>('main')
   const [practicing, setPracticing] = useState(false)
+  const [selectedPractice, setSelectedPractice] = useState<PracticeId>()
   const [modal, setModal] = useState<'welcome' | 'help' | null>('welcome')
   const [selection, setSelection] = useState<{ item: LabEquipment; anchor: HTMLButtonElement } | null>(null)
 
@@ -37,6 +39,12 @@ export function App() {
     return () => window.removeEventListener('keydown', onEscape)
   }, [selection, modal])
 
+  function chooseMode(practice: boolean) {
+    setSelection(null)
+    setSelectedPractice(undefined)
+    setPracticing(practice)
+  }
+
   function select(item: LabEquipment, anchor: HTMLButtonElement) {
     setSelection({ item, anchor })
   }
@@ -46,18 +54,16 @@ export function App() {
       <div className="brand"><span className="brand-icon"><FlaskConical size={22} /></span><span>Интерактивная лаборатория</span></div>
       <div className="topbar-actions">
         <div className="topbar-actions" role="group" aria-label="Режим работы">
-          <button className="secondary" aria-pressed={!practicing} onClick={() => setPracticing(false)}>Экскурсия</button>
-          <button className="secondary" aria-pressed={practicing} onClick={() => {
-            setSelection(null)
-            setPracticing(true)
-          }}><Microscope size={18} aria-hidden="true" /> Лабораторная практика</button>
+          <button className="secondary" aria-pressed={!practicing} onClick={() => chooseMode(false)}>Экскурсия</button>
+          <button className="secondary" aria-pressed={practicing} onClick={() => chooseMode(true)}><Microscope size={18} aria-hidden="true" /> Лабораторная практика</button>
         </div>
         <ThemePicker theme={theme} onChange={setTheme} />
         <button className="secondary" onClick={() => setModal('help')}><CircleHelp size={18} /> Как пользоваться?</button>
       </div>
     </header>
     <main>
-      {practicing ? <LabTrainer onExit={() => setPracticing(false)} /> : <>
+      {practicing ? <LabTrainer selected={selectedPractice} onSelect={setSelectedPractice}
+        onExit={() => chooseMode(false)} /> : <>
       <div className="heading">
         <h1>Лабораторная посуда<br className="heading-break" /> специального назначения</h1>
         <p className="hint"><MousePointer2 size={17} /> Выберите предмет на столе, чтобы изучить его.</p>
@@ -79,7 +85,7 @@ export function App() {
     </footer>
     {selection && <EquipmentInfoPanel key={selection.item.id} item={selection.item} anchor={selection.anchor}
       onClose={() => { setSelection(null); selection.anchor.focus() }} />}
-    {modal && <Modal key={modal} help={modal === 'help'} onClose={() => setModal(null)} onChoose={setPracticing}>
+    {modal && <Modal key={modal} help={modal === 'help'} onClose={() => setModal(null)} onChoose={chooseMode}>
       {modal === 'welcome' ? <>
         <div className="welcome-credit"><strong>{assignment}</strong><p>{authors}. Группа {group}.</p></div>
         <p>Выберите, с чего начать. Режим можно поменять в верхнем меню.</p>

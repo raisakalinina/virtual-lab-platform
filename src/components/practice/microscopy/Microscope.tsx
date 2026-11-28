@@ -4,11 +4,13 @@ import type { MicroscopeSettings } from './MicroscopeViewport'
 export function PasteurPipette({ point, liquid, squeeze }: { point: Point; liquid: number; squeeze: number }) {
   return <g transform={at(point)} className="bench-object">
     <g data-grab="pasteur"><title>Пипетка Пастера</title>
+      <rect className="micro-touch-target" x="-31" y="-60" width="62" height="67" rx="9" fill="transparent" />
       <path d="M-7-61h14v33L2-3 0 0-2-3-7-28Z" fill="url(#bench-glass)" stroke="#c4eff3" strokeWidth="2" />
       {liquid > 0 && <path d={`M-4 ${-11-liquid*12}h8v${7+liquid*12}h-8Z`} fill="#81d3e7" opacity=".67" />}
       <path d="M-16-64h32v61h-32Z" fill="transparent" />
     </g>
     <g data-grab="rubber-bulb"><title>Сожмите грушу, потянув её вбок.</title>
+      <ellipse className="micro-touch-target" cy="-83" rx="31" ry="24" fill="transparent" />
       <ellipse cy="-79" rx={16-squeeze*6} ry={16+squeeze*3} fill="#b97471" stroke="#ffe2d0" strokeWidth="2" />
     </g>
   </g>
@@ -28,6 +30,7 @@ export function MicroscopeSlide({ point, amount, covered, shifted, bubbles }: {
 }) {
   return <g transform={at(point)} className="bench-object" data-grab="slide">
     <title>Предметное стекло</title>
+    <rect className="micro-touch-target" x="-72" y="-31" width="144" height="62" rx="8" fill="transparent" />
     <rect x="-64" y="-22" width="128" height="44" rx="6" fill="url(#bench-glass)" stroke="#b8eff2" strokeWidth="2" />
     <path d="M-57-16H57m-111 33h111" stroke="#f2ffff" strokeOpacity=".45" />
     {amount > 0 && <ellipse cx="0" cy="1" rx={Math.min(52, 10 + amount * 11)} ry={Math.min(26, 5 + amount * 5)}
@@ -41,6 +44,7 @@ export function MicroscopeSlide({ point, amount, covered, shifted, bubbles }: {
 export function CoverSlip({ point, angle }: { point: Point; angle: number }) {
   return <g transform={at(point)} className="bench-object">
     <g data-grab="cover"><title>Покровное стекло</title>
+      <rect className="micro-touch-target" x="-42" y="-29" width="82" height="58" rx="8" fill="transparent" />
       <rect x="-33" y="-25" width="66" height="50" rx="5" fill="transparent" />
       <rect x="-29" y="-16" width="58" height="32" rx="3" fill="url(#bench-glass)" stroke="#d0f8fa" strokeWidth="2"
         transform={`rotate(${angle - 45})`} />

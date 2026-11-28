@@ -21,6 +21,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 button:disabled { cursor: default; opacity: .43; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem max(4vw, calc((100vw - 1480px) / 2)); border-bottom: 1px solid var(--line); background: #11212e; }
+.topbar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.topbar-actions button[aria-pressed='true'] {
+  border-color: #77bcb9;
+  background: #214550;
+  color: var(--accent);
+}
 .brand, .brand-icon, .secondary, .hint { display: flex; align-items: center; gap: .6rem; }
 .brand { font-weight: 700; letter-spacing: -.015em; }
 .brand-icon, .modal-emblem { display: grid; place-items: center; background: #1b3b46; border: 1px solid #365b66; color: var(--accent); border-radius: 11px; flex: none; }

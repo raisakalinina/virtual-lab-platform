@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react'
 import { labPractices, type PracticeId } from '../../data/labPractices'
 import { DistillationPractice } from './DistillationPractice'
-import { Practice } from './Practice'
 import { StreakPractice } from './StreakPractice'
 import { PracticeNoticeProvider } from './PracticeNotice'
 import { labEquipment } from '../../data/labEquipment'
@@ -26,11 +25,14 @@ function readCompleted(): PracticeId[] {
   }
 }
 
-export function LabTrainer({ onExit }: { onExit: () => void }) {
-  const [selected, setSelected] = useState<PracticeId | 'short'>()
+export function LabTrainer({ selected, onSelect, onExit }: {
+  selected?: PracticeId
+  onSelect: (practice: PracticeId) => void
+  onExit: () => void
+}) {
   const [completed, setCompleted] = useState(readCompleted)
   const finish = useCallback(() => {
-    if (!selected || selected === 'short' || completed.includes(selected)) return
+    if (!selected || completed.includes(selected)) return
     const next = [...completed, selected]
     setCompleted(next)
     try { localStorage.setItem(progressKey, JSON.stringify(next)) } catch { /* Storage may be blocked. */ }
@@ -39,11 +41,10 @@ export function LabTrainer({ onExit }: { onExit: () => void }) {
   const Trainer = lesson && trainers[lesson.id].component
 
   return <PracticeNoticeProvider key={selected}><section className="trainer">
-    <div className="trainer-nav">
-      {selected && <button className="secondary" onClick={() => setSelected(undefined)}>Выбрать практику</button>}
-      <button className="secondary" onClick={onExit}>Вернуться в лабораторию</button>
-    </div>
-    {selected === 'short' ? <Practice /> : lesson && Trainer ? <>
+    {!selected && <div className="trainer-nav">
+      <button className="secondary" onClick={onExit}>Вернуться на экскурсию</button>
+    </div>}
+    {lesson && Trainer ? <>
       <header className="trainer-intro"><h1>{lesson.title}</h1><p>{lesson.task}</p><p><strong>Цель.</strong> {lesson.goal}</p></header>
       <Trainer onComplete={finish} />
     </> : <>
@@ -52,11 +53,10 @@ export function LabTrainer({ onExit }: { onExit: () => void }) {
         {labPractices.map(item => <article key={item.id}>
           <img src={trainers[item.id].image} alt="" />
           <h2>{item.title}</h2><p>{item.task}</p>
-          <button className="primary" onClick={() => setSelected(item.id)}>{completed.includes(item.id) ? 'Повторить практику' : 'Открыть практику'}<span className="sr-only"> — {item.title}</span></button>
+          <button className="primary" onClick={() => onSelect(item.id)}>{completed.includes(item.id) ? 'Повторить практику' : 'Открыть практику'}<span className="sr-only"> — {item.title}</span></button>
           {completed.includes(item.id) && <span className="trainer-complete">✓ Выполнено</span>}
         </article>)}
       </div>
-      <button className="secondary" onClick={() => setSelected('short')}>Короткие упражнения</button>
     </>}
   </section></PracticeNoticeProvider>
 }

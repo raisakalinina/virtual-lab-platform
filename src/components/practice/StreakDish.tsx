@@ -43,7 +43,8 @@ export function InoculationLoop({ at, selected, contact, highlighted }: {
     {selected && <ellipse className="optical-loop-shadow" cy="4" rx="9" ry="4" fill="#140e0d" />}
     <g className="optical-loop-body">
     <path d="M7-7 77-77" stroke="transparent" strokeWidth="38" />
-    <path className="optical-loop-touch-handle" d="M10-10 85-85" stroke="transparent" strokeWidth="72" strokeLinecap="round" />
+    <path className="optical-loop-touch-handle" d="M49-49 86-86" stroke="transparent" strokeWidth="94" strokeLinecap="round" />
+    <circle className="optical-loop-touch-tip" r="48" fill="transparent" />
     <circle r="15" fill="transparent" />
     <path d="M6-6 78-78" stroke="#bed8de" strokeWidth="4" />
     <path d="m53-53 25-25" stroke="#719baa" strokeWidth="11" strokeLinecap="round" />
