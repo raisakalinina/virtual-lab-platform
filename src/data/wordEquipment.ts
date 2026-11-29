@@ -28,6 +28,7 @@ export const wordEquipment: LabEquipment[] = [
     "workingPrinciple": "При нагревании жидкость испаряется, пары направляются в отвод к холодильнику; дополнительная горловина позволяет контролировать процесс.",
     "application": "Перегонка органических веществ, синтез и очистка жидких соединений.",
     "safetyRules": "Не допускать переполнения, использовать подходящий нагрев, надёжно закреплять колбу и следить за герметичностью установки",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9A%D0%BE%D0%BB%D0%B1%D0%B0%20%D0%BA%D0%BB%D0%B0%D0%B9%D0%B7%D0%B5%D0%BD%D0%B0.mp4",
     "cardImage": "/images/photos/claisen-flask.png",
     "shelf": "flasks",
     "image": "/images/schematic/claisen-flask.svg",
@@ -135,6 +136,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "reagent-bottle",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%A1%D0%BA%D0%BB%D1%8F%D0%BD%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D1%80%D0%B5%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BE%D0%B2%20.mp4",
     "name": "Склянка для реактивов",
     "shortDescription": "Лабораторная ёмкость, предназначенная для хранения химических реактивов и растворов.",
     "purpose": "Хранение химических веществ, растворов, кислот, щелочей и других реактивов.",
@@ -171,6 +173,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "petri-dish",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%A7%D0%B0%D1%88%D0%BA%D0%B0%20%D0%9F%D0%B5%D1%82%D1%80%D0%B8.mp4",
     "name": "Чашка Петри",
     "shortDescription": "Неглубокая круглая лабораторная ёмкость с крышкой, используемая преимущественно для культивирования микроорганизмов.",
     "purpose": "Выращивание микроорганизмов, наблюдение за колониями и проведение микробиологических исследований.",
@@ -189,6 +192,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "microbiology-tube",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9F%D1%80%D0%BE%D0%B1%D0%B8%D1%80%D0%BA%D0%B8%20.mp4",
     "name": "Пробирки для микробиологических исследований",
     "shortDescription": "Узкие цилиндрические сосуды, предназначенные для работы с биологическими материалами, питательными средами и микроорганизмами.",
     "purpose": "Проведение микробиологических реакций, выращивание микроорганизмов, хранение и исследование проб.",
@@ -244,6 +248,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "graduated-pipette",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%93%D1%80%D0%B0%D0%B4%D1%83%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%B8%D0%BF%D0%B5%D1%82%D0%BA%D0%B0.mp4",
     "name": "Градуированная стеклянная пипетка",
     "shortDescription": "Стеклянная измерительная пипетка с нанесённой шкалой, предназначенная для измерения и переноса различных объёмов жидкости.",
     "purpose": "Отмеривание и перенос заданного объёма жидкости.",
@@ -262,6 +267,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "mohr-pipette",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9F%D0%B8%D0%BF%D0%B5%D1%82%D0%BA%D0%B0%20%D0%BC%D0%BE%D1%80%D0%B0%20.mp4",
     "name": "Пипетка Мора",
     "shortDescription": "Объёмная стеклянная пипетка, предназначенная для точного измерения и переноса определённого объёма жидкости.",
     "purpose": "Точное отмеривание фиксированного объёма жидкости при аналитических исследованиях.",
@@ -316,6 +322,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "automatic-pipette",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BF%D0%B8%D0%BF%D0%B5%D1%82%D0%BA%D0%B8%20.mp4",
     "name": "Автоматическая пипетка",
     "shortDescription": "Механическое дозирующее устройство, предназначенное для точного набора и переноса заданных объёмов жидкости.",
     "purpose": "Точное дозирование небольших объёмов жидкостей в лабораторных исследованиях.",
@@ -334,6 +341,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "burette",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%91%D1%8E%D1%80%D0%B5%D1%82%D0%BA%D0%B0%20.mp4",
     "name": "Бюретка",
     "shortDescription": "Градуированная стеклянная измерительная трубка с краном, предназначенная для точного дозированного выпуска жидкости.",
     "purpose": "Измерение и постепенное добавление определённого объёма раствора при аналитических исследованиях.",
@@ -360,9 +368,11 @@ export const existingWordDetails = {
     "workingPrinciple": "Образец нагревают с кислотой и катализатором, в результате чего органический азот превращается в аммонийные соединения.",
     "application": "Определение содержания белка в корме, пищевых продуктах и биологических образцах.",
     "safetyRules": "Нагревать осторожно, избегать резкого охлаждения, работать под вытяжкой и использовать средства защиты.",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9A%D1%8C%D0%B5%D0%BB%D1%8C%D0%B4%D0%B0%D0%BB%D1%8F%20.mp4",
     "cardImage": "/images/photos/kjeldahl-flask.png"
   },
   "desiccator": {
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%AD%D0%BA%D1%81%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D1%80.mp4",
     "shortDescription": "Герметичный стеклянный сосуд, предназначенный для высушивания веществ и защиты их от влаги воздуха.",
     "purpose": "Сушка, охлаждение и хранение веществ в сухой атмосфере.",
     "structure": "Имеет толстостенный корпус, крышку с притёртой поверхностью и внутреннюю перегородку с отверстиями для размещения образцов. В нижней части находится осушитель.",
@@ -385,6 +395,7 @@ export const existingWordDetails = {
     }
   },
   "weighing-bottle": {
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%91%D1%8E%D0%BA%D1%81.mp4",
     "shortDescription": "Небольшой лабораторный сосуд, предназначенный для высушивания, хранения и взвешивания веществ.",
     "purpose": "Определение массы образца, высушивание и хранение небольших количеств твёрдых веществ.",
     "structure": "Представляет собой небольшой стеклянный цилиндрический сосуд с крышкой, часто с притёртой поверхностью.",

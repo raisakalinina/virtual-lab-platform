@@ -51,6 +51,7 @@ export const labEquipment: LabEquipment[] = [
   },
   {
     id: 'liebig-condenser', name: 'Холодильник Либиха',
+    video: 'https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%A5%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B8%20.mp4',
     image: '/images/liebig-condenser.svg',
     cardImage: '/images/photos/liebig-condenser.png',
     shortDescription: 'Прямоточный водяной холодильник для конденсации паров.',
