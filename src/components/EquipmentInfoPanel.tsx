@@ -78,7 +78,12 @@ export function EquipmentInfoPanel({ item, anchor, onClose }: {
       <button className="secondary" aria-pressed={showAlternate} onClick={() => setShowAlternate(true)}>{item.alternateImage.label}</button>
     </div>}
     <div className="info-content">
-      {video ? <VideoPlayer item={item} /> : theory.map(([key, title], index) =>
+      {video ? <>
+        <VideoPlayer item={item} />
+        {item.videoSource && <p className="info-video-source">
+          <a href={item.videoSource} target="_blank" rel="noopener noreferrer">Источник видео</a>
+        </p>}
+      </> : theory.map(([key, title], index) =>
         <details key={key} open={index === 0 || undefined}><summary>{title}</summary><p>{details[key]}</p></details>)}
     </div>
     <dialog ref={preview} className="equipment-image-preview" aria-label={imageLabel}

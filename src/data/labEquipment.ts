@@ -32,6 +32,7 @@ export interface LabEquipment {
     details?: Pick<LabEquipment, 'name' | 'shortDescription' | 'purpose' | 'structure' | 'workingPrinciple' | 'application'>
   }
   video?: string
+  videoSource?: string
   poster?: string
   position: Position
   scale: number
@@ -53,6 +54,7 @@ export const labEquipment: LabEquipment[] = [
   {
     id: 'liebig-condenser', name: 'Холодильник Либиха',
     video: 'https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%A5%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B8%20.mp4',
+    videoSource: 'https://youtu.be/TCClMYcXOp0?si=HlxC6i-c6r41EB1a',
     image: '/images/liebig-condenser.svg',
     cardImage: '/images/photos/liebig-condenser.png',
     shortDescription: 'Прямоточный водяной холодильник для конденсации паров.',
@@ -65,6 +67,8 @@ export const labEquipment: LabEquipment[] = [
   },
   {
     id: 'kipp-apparatus', name: 'Аппарат Киппа',
+    video: 'https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%90%D0%BF%D0%BF%D0%B0%D1%80%D0%B0%D1%82%20%D0%9A%D0%B8%D0%BF%D0%B0%20.mp4',
+    videoSource: 'https://vkvideo.ru/video-93343283_171736799',
     image: '/images/kipp-apparatus.svg',
     cardImage: '/images/photos/kipp-apparatus.webp',
     shortDescription: 'Трёхкамерный стеклянный прибор для получения газа по мере необходимости.',

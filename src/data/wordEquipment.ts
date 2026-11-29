@@ -3,6 +3,7 @@ import type { LabEquipment } from './labEquipment'
 export const wordEquipment: LabEquipment[] = [
   {
     "id": "wurtz-flask",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9A%D0%BE%D0%BB%D0%B1%D0%B0%20%D0%B2%D1%8E%D1%80%D1%86%D0%B0%20.mp4",
     "name": "Колба Вюрца",
     "shortDescription": "Дистилляционная колба с боковым отводом, предназначенная для перегонки жидкостей.",
     "purpose": "Перегонка и разделение жидких веществ по температуре кипения.",
@@ -20,6 +21,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "claisen-flask",
+    "videoSource": "https://youtu.be/S140Dgl2gXk?si=1FSgp0furY4B0lA3",
     "name": "Колба Клайзена",
     "shortDescription": "Специальная перегонная колба с двумя горловинами, предназначенная для дистилляции и проведения реакций с подключением дополнительного оборудования.",
     "purpose": "Перегонка жидкостей, проведение химических реакций и подключение термометра или других приборов.",
@@ -38,6 +40,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "arbuzov-flask",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9A%D0%BE%D0%BB%D0%B1%D0%B0%20%D0%B0%D1%80%D0%B1%D1%83%D0%B7%D0%BE%D0%B2%D0%B0%20.mp4",
     "name": "Колба Арбузова",
     "shortDescription": "Специальная стеклянная колба, применяемая в органическом синтезе, в частности в реакциях, сопровождающихся нагреванием и отводом или конденсацией паров.",
     "purpose": "Проведение химических реакций, синтез органических веществ и работа с реакционными смесями.",
@@ -55,6 +58,8 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "drechsel-bottle",
+    "videoSource": "https://youtu.be/nTDb5fzNHTE?si=IoiuZThuwEXhDK1t",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%94%D1%80%D0%B5%D0%BA%D1%81%D0%B5%D0%BB%D1%8F.mp4",
     "name": "Склянка Дрекселя",
     "shortDescription": "Газопромывная склянка, предназначенная для очистки, осушения или насыщения газов жидкими веществами.",
     "purpose": "Пропускание газов через жидкие реагенты для их очистки или обработки.",
@@ -76,6 +81,8 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "woulff-bottle",
+    "videoSource": "https://vk.ru/chemistryeasyru",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%A1%D0%BA%D0%BB%D1%8F%D0%BD%D0%BA%D0%B0%20%D0%92%D1%83%D0%BB%D1%8C%D1%84%D0%B0%20.mp4",
     "name": "Склянка Вульфа",
     "shortDescription": "Толстостенная стеклянная склянка с несколькими горловинами, применяемая для получения, промывания и хранения газов.",
     "purpose": "Проведение газовых реакций, получение газов и их промывание.",
@@ -94,6 +101,8 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "tishchenko-bottle",
+    "videoSource": "https://vk.ru/chemistryeasyru",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%A1%D0%BA%D0%BB%D1%8F%D0%BD%D0%BA%D0%B0%20%D0%A2%D0%B8%D1%89%D0%B5%D0%BD%D0%BA%D0%BE%20.mp4",
     "name": "Склянка Тищенко",
     "shortDescription": "Стеклянная лабораторная склянка для промывания и осушения газов.",
     "purpose": "Удаление из газа примесей или водяного пара с помощью поглотителя.",
@@ -126,6 +135,8 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "gas-collection-vessel",
+    "videoSource": "https://youtu.be/rQte5PmbQBE?si=ws04ueTVJrXm2SR7",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%93%D0%B0%D0%B7%D0%BE%D1%81%D0%B1%D0%BE%D1%80%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BE%D1%81%D1%83%D0%B4.mp4",
     "name": "Газосборные сосуды",
     "shortDescription": "Стеклянные сосуды, предназначенные для сбора газов, полученных в ходе лабораторных реакций.",
     "purpose": "Сбор, временное хранение и наблюдение за газами.",
@@ -143,6 +154,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "reagent-bottle",
+    "videoSource": "https://youtu.be/TCClMYcXOp0?si=HlxC6i-c6r41EB1a",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%A1%D0%BA%D0%BB%D1%8F%D0%BD%D0%BA%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D1%80%D0%B5%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BE%D0%B2%20.mp4",
     "name": "Склянка для реактивов",
     "shortDescription": "Лабораторная ёмкость, предназначенная для хранения химических реактивов и растворов.",
@@ -161,6 +173,8 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "ground-stopper-bottle",
+    "videoSource": "https://youtu.be/gSCFIW9Kj7M?si=Nxtp-n7c9zj6GkKN",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9F%D1%80%D0%B8%D1%82%D0%B5%D1%80%D1%82%D0%B0%D1%8F%20%D1%81%D0%BA%D0%BB%D1%8F%D0%BD%D0%BA%D0%B0.mp4",
     "name": "Склянка с притёртой пробкой",
     "shortDescription": "Стеклянная ёмкость с пробкой, имеющей притёртую поверхность для плотного закрывания сосуда.",
     "purpose": "Хранение веществ, чувствительных к влаге, воздуху, испарению или загрязнению.",
@@ -178,6 +192,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "petri-dish",
+    "videoSource": "https://youtu.be/LEo9yHU4ZwM?si=ZzwSYH-YsAK3eXc2",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%A7%D0%B0%D1%88%D0%BA%D0%B0%20%D0%9F%D0%B5%D1%82%D1%80%D0%B8.mp4",
     "name": "Чашка Петри",
     "shortDescription": "Неглубокая круглая лабораторная ёмкость с крышкой, используемая преимущественно для культивирования микроорганизмов.",
@@ -196,6 +211,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "microbiology-tube",
+    "videoSource": "https://youtu.be/l5dpZaBbGmA?si=NjdBVmTaGOhPAn5O",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9F%D1%80%D0%BE%D0%B1%D0%B8%D1%80%D0%BA%D0%B8%20.mp4",
     "name": "Пробирки для микробиологических исследований",
     "shortDescription": "Узкие цилиндрические сосуды, предназначенные для работы с биологическими материалами, питательными средами и микроорганизмами.",
@@ -215,6 +231,8 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "microscope-slide",
+    "videoSource": "https://youtube.com/shorts/eC1aSPSB_8k?si=7-967fiWcMtAGe8J",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9F%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D0%BD%D0%BE%D0%B5%20%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE%20.mp4",
     "name": "Предметное стекло",
     "shortDescription": "Тонкая плоская стеклянная пластинка, предназначенная для размещения исследуемого материала при микроскопии.",
     "purpose": "Подготовка препаратов для изучения под микроскопом.",
@@ -232,6 +250,8 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "cover-slip",
+    "videoSource": "https://youtube.com/shorts/eC1aSPSB_8k?si=7-967fiWcMtAGe8J",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%20%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE%20.mp4",
     "name": "Покровное стекло",
     "shortDescription": "Очень тонкое прозрачное стекло, используемое для накрывания микроскопического препарата.",
     "purpose": "Защита исследуемого материала и создание ровного слоя для микроскопирования.",
@@ -249,6 +269,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "graduated-pipette",
+    "videoSource": "https://youtu.be/RrRNwge_2U4?si=zT2FB8PpJxMd95xh",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%93%D1%80%D0%B0%D0%B4%D1%83%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%B8%D0%BF%D0%B5%D1%82%D0%BA%D0%B0.mp4",
     "name": "Градуированная стеклянная пипетка",
     "shortDescription": "Стеклянная измерительная пипетка с нанесённой шкалой, предназначенная для измерения и переноса различных объёмов жидкости.",
@@ -267,6 +288,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "mohr-pipette",
+    "videoSource": "https://youtu.be/RrRNwge_2U4?si=zT2FB8PpJxMd95xh",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9F%D0%B8%D0%BF%D0%B5%D1%82%D0%BA%D0%B0%20%D0%BC%D0%BE%D1%80%D0%B0%20.mp4",
     "name": "Пипетка Мора",
     "shortDescription": "Объёмная стеклянная пипетка, предназначенная для точного измерения и переноса определённого объёма жидкости.",
@@ -285,6 +307,8 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "sahli-pipette",
+    "videoSource": "https://youtu.be/x-usUWLv2OE?si=HEa1Tbfswxhnr1ZS",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9F%D0%B8%D0%BF%D0%B5%D1%82%D0%BA%D0%B0%20%D0%A1%D0%B0%D0%BB%D0%B8%20.mp4",
     "name": "Микропипетка Сали",
     "shortDescription": "Специальная капиллярная пипетка, применяемая для взятия небольшого, строго определённого объёма крови при лабораторных исследованиях.",
     "purpose": "Отбор небольших объёмов крови для гематологических исследований.",
@@ -302,6 +326,8 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "pasteur-pipette",
+    "videoSource": "https://youtu.be/jMd9QWMkn0o?si=1sAMBlkRLENu0RUA",
+    "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9F%D0%B8%D0%BF%D0%B5%D1%82%D0%BA%D0%B0%20%D0%9F%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0%20.mp4",
     "name": "Пипетка Пастера",
     "shortDescription": "Простая переносная пипетка, предназначенная для переноса жидкости небольшими порциями, обычно без точного измерения объёма.",
     "purpose": "Перенос, добавление и дозирование небольших количеств жидкостей.",
@@ -319,6 +345,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "automatic-pipette",
+    "videoSource": "https://youtu.be/BKHj2_L9rgk?si=9BZx4Z3TuHZ3Rx0f",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BF%D0%B8%D0%BF%D0%B5%D1%82%D0%BA%D0%B8%20.mp4",
     "name": "Автоматическая пипетка",
     "shortDescription": "Механическое дозирующее устройство, предназначенное для точного набора и переноса заданных объёмов жидкости.",
@@ -337,6 +364,7 @@ export const wordEquipment: LabEquipment[] = [
   },
   {
     "id": "burette",
+    "videoSource": "https://youtu.be/RrRNwge_2U4?feature=shared",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%91%D1%8E%D1%80%D0%B5%D1%82%D0%BA%D0%B0%20.mp4",
     "name": "Бюретка",
     "shortDescription": "Градуированная стеклянная измерительная трубка с краном, предназначенная для точного дозированного выпуска жидкости.",
@@ -357,6 +385,7 @@ export const wordEquipment: LabEquipment[] = [
 
 export const existingWordDetails = {
   "kjeldahl-flask": {
+    "videoSource": "https://youtu.be/IY4LWN1hCZw?si=N9JPJOnkJODLpkV4",
     "shortDescription": "Длинногорлая стеклянная колба, предназначенная для минерализации проб при определении азота по методу Кьельдаля.",
     "purpose": "Разложение органических веществ при нагревании с концентрированной серной кислотой.",
     "structure": "Имеет округлое или грушевидное дно, длинную узкую горловину, изготавливается из термостойкого стекла.",
@@ -367,6 +396,7 @@ export const existingWordDetails = {
     "cardImage": "/images/photos/kjeldahl-flask.png"
   },
   "desiccator": {
+    "videoSource": "https://youtu.be/-jWxrXNGMYc?si=FfqziO9tDuabgPvv",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%AD%D0%BA%D1%81%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D1%80.mp4",
     "shortDescription": "Герметичный стеклянный сосуд, предназначенный для высушивания веществ и защиты их от влаги воздуха.",
     "purpose": "Сушка, охлаждение и хранение веществ в сухой атмосфере.",
@@ -390,6 +420,7 @@ export const existingWordDetails = {
     }
   },
   "weighing-bottle": {
+    "videoSource": "https://youtu.be/-jWxrXNGMYc?si=FfqziO9tDuabgPvv",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%91%D1%8E%D0%BA%D1%81.mp4",
     "shortDescription": "Небольшой лабораторный сосуд, предназначенный для высушивания, хранения и взвешивания веществ.",
     "purpose": "Определение массы образца, высушивание и хранение небольших количеств твёрдых веществ.",
