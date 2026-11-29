@@ -1,10 +1,12 @@
 import { existingWordDetails, wordEquipment } from './wordEquipment'
 
 export const equipmentShelves = [
-  { id: 'main', label: 'Основная посуда' },
-  { id: 'flasks', label: 'Перегонка и газы' },
-  { id: 'samples', label: 'Хранение и микроскопия' },
-  { id: 'measuring', label: 'Дозирование' },
+  { id: 'distillation', label: 'Перегонка', items: ['kjeldahl-flask', 'wurtz-flask', 'claisen-flask', 'arbuzov-flask'] },
+  { id: 'gases', label: 'Газы', items: ['drechsel-bottle', 'wurtz-flask', 'woulff-bottle', 'tishchenko-bottle', 'gasometer', 'gas-collection-vessel', 'kipp-apparatus'] },
+  { id: 'storage', label: 'Хранение / высушивание / охлаждение',
+    items: ['reagent-bottle', 'ground-stopper-bottle', 'desiccator', 'weighing-bottle', 'liebig-condenser'] },
+  { id: 'measuring', label: 'Дозирование', items: ['graduated-pipette', 'mohr-pipette', 'sahli-pipette', 'pasteur-pipette', 'automatic-pipette', 'burette'] },
+  { id: 'microscopy', label: 'Микроскопия', items: ['petri-dish', 'microbiology-tube', 'microscope-slide', 'cover-slip'] },
 ] as const
 
 export type EquipmentShelf = typeof equipmentShelves[number]['id']
@@ -29,7 +31,6 @@ export interface LabEquipment {
     caption?: string
     details?: Pick<LabEquipment, 'name' | 'shortDescription' | 'purpose' | 'structure' | 'workingPrinciple' | 'application'>
   }
-  shelf?: EquipmentShelf
   video?: string
   poster?: string
   position: Position
@@ -82,3 +83,11 @@ export const labEquipment: LabEquipment[] = [
   },
   ...wordEquipment,
 ]
+
+export function equipmentOnShelf(shelf: EquipmentShelf) {
+  const selected = equipmentShelves.find(group => group.id === shelf)!
+  return selected.items.map((id, index) => {
+    const item = labEquipment.find(equipment => equipment.id === id)!
+    return { ...item, position: { ...item.position, x: 100 * (index + 1) / (selected.items.length + 1) } }
+  })
+}

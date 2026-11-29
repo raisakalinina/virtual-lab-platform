@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CircleHelp, FlaskConical, Microscope, MousePointer2 } from 'lucide-react'
-import { equipmentShelves, labEquipment, type EquipmentShelf, type LabEquipment } from './data/labEquipment'
+import { equipmentOnShelf, equipmentShelves, type EquipmentShelf, type LabEquipment } from './data/labEquipment'
 import { LaboratoryScene } from './components/LaboratoryScene'
 import { EquipmentInfoPanel } from './components/EquipmentInfoPanel'
 import { Modal } from './components/Modal'
@@ -21,7 +21,7 @@ export function App() {
     try { localStorage.setItem(themeKey, theme) } catch { /* Storage may be blocked. */ }
   }, [theme])
 
-  const [shelf, setShelf] = useState<EquipmentShelf>('main')
+  const [shelf, setShelf] = useState<EquipmentShelf>('distillation')
   const [practicing, setPracticing] = useState(false)
   const [selectedPractice, setSelectedPractice] = useState<PracticeId>()
   const [modal, setModal] = useState<'welcome' | 'help' | null>('welcome')
@@ -75,7 +75,7 @@ export function App() {
           setShelf(option.id)
         }}>{option.label}</button>)}
       </div>
-      <LaboratoryScene items={labEquipment.filter(item => (item.shelf ?? 'main') === shelf)}
+      <LaboratoryScene items={equipmentOnShelf(shelf)}
         selected={selection?.item.id} onSelect={select} />
       </>}
     </main>

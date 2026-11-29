@@ -11,7 +11,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Перегонка воды, спиртов и других жидкостей.",
     "safetyRules": "Закрепляйте колбу и проверяйте соединения. Допустимую степень заполнения выбирают по методике. Перегонку при атмосферном давлении проводят с выходом к атмосфере.",
     "cardImage": "/images/photos/wurtz-flask.png",
-    "shelf": "flasks",
     "image": "/images/schematic/wurtz-flask.svg",
     "position": {
       "x": 12.5,
@@ -30,7 +29,6 @@ export const wordEquipment: LabEquipment[] = [
     "safetyRules": "Не допускать переполнения, использовать подходящий нагрев, надёжно закреплять колбу и следить за герметичностью установки",
     "video": "https://om5ny5vjfpfov7qt.public.blob.vercel-storage.com/%D0%9A%D0%BE%D0%BB%D0%B1%D0%B0%20%D0%BA%D0%BB%D0%B0%D0%B9%D0%B7%D0%B5%D0%BD%D0%B0.mp4",
     "cardImage": "/images/photos/claisen-flask.png",
-    "shelf": "flasks",
     "image": "/images/schematic/claisen-flask.svg",
     "position": {
       "x": 25,
@@ -48,7 +46,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Проведение органического синтеза, в том числе реакций, связанных с получением фосфорсодержащих соединений.",
     "safetyRules": "Проверять целостность стекла, закреплять колбу в установке, соблюдать температурный режим и не допускать перегрева реакционной смеси.",
     "cardImage": "/images/photos/arbuzov-flask.png",
-    "shelf": "flasks",
     "image": "/images/schematic/arbuzov-flask.svg",
     "position": {
       "x": 37.5,
@@ -70,7 +67,6 @@ export const wordEquipment: LabEquipment[] = [
       "src": "/images/photos/drechsel-screw-cap.png",
       "label": "Вариант с винтовой крышкой"
     },
-    "shelf": "flasks",
     "image": "/images/schematic/drechsel-bottle.svg",
     "position": {
       "x": 50,
@@ -87,7 +83,6 @@ export const wordEquipment: LabEquipment[] = [
     "workingPrinciple": "Газ поступает внутрь через трубку, взаимодействует с содержимым склянки или проходит через неё, после чего отводится через другую трубку.",
     "application": "Получение и промывание газов, например углекислого газа, в лабораторных условиях.",
     "safetyRules": "Проверять герметичность соединений, не создавать избыточное давление, не использовать склянку с трещинами",
-    "shelf": "flasks",
     "cardImage": "/images/photos/drechsel-screw-cap.png",
     "cardImageCaption": "На фото для сравнения склянка Дрекселя с винтовой крышкой.",
     "image": "/images/schematic/woulff-bottle.svg",
@@ -95,6 +90,20 @@ export const wordEquipment: LabEquipment[] = [
       "x": 62.5,
       "y": 72
     },
+    "scale": 1.03
+  },
+  {
+    "id": "tishchenko-bottle",
+    "name": "Склянка Тищенко",
+    "shortDescription": "Стеклянная лабораторная склянка для промывания и осушения газов.",
+    "purpose": "Удаление из газа примесей или водяного пара с помощью поглотителя.",
+    "structure": "Имеет два отвода для входа и выхода газа. У двухсекционной модели внутри есть вертикальная перегородка с отверстием внизу.",
+    "workingPrinciple": "Газ проходит пузырьками через жидкий поглотитель. Примеси или влага задерживаются в жидкости, а обработанный газ выходит через второй отвод.",
+    "application": "Осушение газа перед лабораторным анализом.",
+    "safetyRules": "Устанавливать склянку вертикально, проверять герметичность соединений и подавать газ плавно, чтобы жидкость не попадала в отводящие трубки.",
+    "image": "/images/schematic/tishchenko-bottle.svg",
+    "cardImage": "/images/photos/tishchenko-bottle.png",
+    "position": { "x": 50, "y": 72 },
     "scale": 1.03
   },
   {
@@ -106,7 +115,6 @@ export const wordEquipment: LabEquipment[] = [
     "workingPrinciple": "Газ поступает внутрь сосуда и накапливается; его объём определяют по шкале или конструктивным параметрам газометра.",
     "application": "Сбор газов, полученных при химических реакциях, и проведение газовых экспериментов.",
     "safetyRules": "Проверять герметичность, использовать только для совместимых газов, не допускать превышения давления и тщательно промывать после работы.",
-    "shelf": "flasks",
     "cardImage": "/images/photos/gasometer.png",
     "cardImageCaption": "Присланное фото. Точная модель прибора не подтверждена.",
     "image": "/images/schematic/gasometer.svg",
@@ -126,7 +134,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Сбор кислорода, водорода или углекислого газа при лабораторных опытах.",
     "safetyRules": "Выбирать способ сбора с учётом растворимости и плотности газа, использовать чистую посуду, избегать утечек.",
     "cardImage": "/images/photos/gas-collection-vessel.png",
-    "shelf": "flasks",
     "image": "/images/schematic/gas-collection-vessel.svg",
     "position": {
       "x": 87.5,
@@ -145,7 +152,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Хранение лабораторных растворов, индикаторов и химических веществ.",
     "safetyRules": "Обязательно маркировать название вещества, концентрацию и дату приготовления; выбирать тару, совместимую с реактивом, плотно закрывать после использования.",
     "cardImage": "/images/photos/reagent-bottle.png",
-    "shelf": "samples",
     "image": "/images/schematic/reagent-bottle.svg",
     "position": {
       "x": 14.29,
@@ -163,7 +169,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Хранение порошков, сухих реактивов, растворов и веществ, требующих защиты от воздуха.",
     "safetyRules": "Не допускать попадания частиц между притёртыми поверхностями, не применять силу при открывании, следить за чистотой пробки и горлышка.",
     "cardImage": "/images/photos/ground-stopper-bottle.png",
-    "shelf": "samples",
     "image": "/images/schematic/ground-stopper-bottle.svg",
     "position": {
       "x": 28.57,
@@ -182,7 +187,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Визуальное наблюдение за колониями в учебной микробиологии.",
     "safetyRules": "Соблюдать асептику, открывать чашку минимально, не касаться стерильной поверхности, после исследования утилизировать или стерилизовать согласно правилам лаборатории.",
     "cardImage": "/images/photos/petri-dish.png",
-    "shelf": "samples",
     "image": "/images/schematic/petri-dish.svg",
     "position": {
       "x": 42.86,
@@ -200,7 +204,6 @@ export const wordEquipment: LabEquipment[] = [
     "workingPrinciple": "Пробирка удерживает небольшую порцию материала, а подходящая крышка защищает содержимое при обращении.",
     "application": "Маркировка и хранение лабораторных проб в подходящих пробирках.",
     "safetyRules": "Соблюдать стерильность, маркировать пробирки, не переполнять, использовать соответствующие пробки и соблюдать правила биологической безопасности.",
-    "shelf": "samples",
     "cardImage": "/images/photos/microbiology-tube.png",
     "cardImageCaption": "На фото пробирка для взятия крови с цитратом натрия.",
     "image": "/images/schematic/microbiology-tube.svg",
@@ -220,7 +223,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Изготовление мазков крови, бактериологических препаратов, тканевых и клеточных образцов.",
     "safetyRules": "Стекло должно быть чистым и обезжиренным, брать его за края, избегать повреждений и утилизировать разбитые стёкла в специальный контейнер.",
     "cardImage": "/images/photos/microscope-slide.png",
-    "shelf": "samples",
     "image": "/images/schematic/microscope-slide.svg",
     "position": {
       "x": 71.43,
@@ -238,7 +240,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Накрывание капли воды с микроорганизмами, клеток или тканей перед исследованием.",
     "safetyRules": "Накладывать аккуратно под углом, избегать пузырьков воздуха, не давить на образец и обращаться осторожно из-за хрупкости.",
     "cardImage": "/images/photos/cover-slip.png",
-    "shelf": "samples",
     "image": "/images/schematic/cover-slip.svg",
     "position": {
       "x": 85.71,
@@ -257,7 +258,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Отмеривание растворов, реагентов и биологических жидкостей при проведении лабораторных анализов.",
     "safetyRules": "Не набирать жидкость ртом, использовать пипеточный дозатор, учитывать тип пипетки и её маркировку, правильно считывать мениск на уровне глаз.",
     "cardImage": "/images/photos/graduated-pipette.png",
-    "shelf": "measuring",
     "image": "/images/schematic/graduated-pipette.svg",
     "position": {
       "x": 14.29,
@@ -276,7 +276,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Отмеривание 10, 20 или 25 мл раствора при титровании и приготовлении растворов.",
     "safetyRules": "Использовать пипеточный помощник, устанавливать мениск точно на метке, не выдувать остаток жидкости, если конструкция и маркировка этого не предусматривают.",
     "cardImage": "/images/photos/mohr-pipette.png",
-    "shelf": "measuring",
     "image": "/images/schematic/mohr-pipette.svg",
     "position": {
       "x": 28.57,
@@ -294,7 +293,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Взятие крови для определения гемоглобина с использованием гемометра Сали.",
     "safetyRules": "Использовать чистую капиллярную пипетку, не допускать образования пузырьков воздуха, точно соблюдать уровень набора и правила работы с кровью.",
     "cardImage": "/images/photos/sahli-pipette.png",
-    "shelf": "measuring",
     "image": "/images/schematic/sahli-pipette.svg",
     "position": {
       "x": 42.86,
@@ -312,7 +310,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Перенос капель реактивов, добавление красителей, работа с растворами и биологическими образцами.",
     "safetyRules": "Не использовать для точного измерения объёма, не допускать загрязнения наконечника, при работе с биоматериалом соблюдать правила безопасности.",
     "cardImage": "/images/photos/pasteur-pipette.png",
-    "shelf": "measuring",
     "image": "/images/schematic/pasteur-pipette.svg",
     "position": {
       "x": 57.14,
@@ -331,7 +328,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "ПЦР-исследования, микробиология, биохимические анализы, приготовление растворов и работа с микропланшетами.",
     "safetyRules": "Устанавливать объём в пределах рабочего диапазона, использовать подходящие наконечники, не переворачивать пипетку с набранной жидкостью, регулярно проверять точность и не допускать попадания жидкости внутрь корпуса.",
     "cardImage": "/images/photos/automatic-pipette.png",
-    "shelf": "measuring",
     "image": "/images/schematic/automatic-pipette.svg",
     "position": {
       "x": 71.43,
@@ -350,7 +346,6 @@ export const wordEquipment: LabEquipment[] = [
     "application": "Титрование кислот и щелочей, определение концентрации растворов и проведение количественного химического анализа.",
     "safetyRules": "Перед работой промыть раствором, которым она будет заполняться, удалить пузырьки воздуха из наконечника, следить за мениском и записывать показания шкалы на уровне глаз.",
     "cardImage": "/images/photos/burette.png",
-    "shelf": "measuring",
     "image": "/images/schematic/burette.svg",
     "position": {
       "x": 85.71,

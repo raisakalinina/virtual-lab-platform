@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200"><defs><linearGradient id="g"><stop stop-color="#b7f8ff" stop-opacity=".58"/><stop offset=".48" stop-color="#648eab" stop-opacity=".16"/><stop offset="1" stop-color="#8ee8e6" stop-opacity=".67"/></linearGradient></defs><g fill="url(#g)" stroke="#c8f7fa" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 70h18v22h13V64h18v28h13V70h18v32q14 9 14 25v56q0 9-9 9H15q-9 0-9-9v-56q0-15 14-25z"/><path d="M28 79v81m69-81v39M60 70v36"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200">
+  <defs>
+    <linearGradient id="glass">
+      <stop stop-color="#b7f8ff" stop-opacity=".58"/>
+      <stop offset=".48" stop-color="#648eab" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8ee8e6" stop-opacity=".67"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#c8f7fa" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 61h15v25q7-3 15-4V52h16v30q8 1 15 4V61h15v34q12 10 12 29v52q0 13-13 13H23q-13 0-13-13v-52q0-19 12-29z" fill="url(#glass)"/>
+    <g fill="#668ea1">
+      <rect x="19" y="55" width="21" height="9" rx="3"/>
+      <rect x="49" y="46" width="22" height="9" rx="3"/>
+      <rect x="80" y="55" width="21" height="9" rx="3"/>
+    </g>
+    <g fill="none">
+      <path d="M10 31h13q7 0 7 7v118m80-125H97q-7 0-7 7v70" stroke-width="4"/>
+      <path d="M60 31v68M18 176q42 9 84 0" opacity=".72"/>
+      <path d="M19 122v36m82-39v17" opacity=".48"/>
+    </g>
+  </g>
+</svg>

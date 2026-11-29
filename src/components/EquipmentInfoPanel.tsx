@@ -69,10 +69,10 @@ export function EquipmentInfoPanel({ item, anchor, onClose }: {
         {caption && <p><small>{caption}</small></p>}
       </div>
     </div>
-    <div className="info-switch" role="group" aria-label="Разделы карточки">
+    {item.video && <div className="info-switch" role="group" aria-label="Разделы карточки">
       <button aria-pressed={!video} onClick={() => setVideo(false)}><BookOpen size={17} /> Теория</button>
       <button aria-pressed={video} onClick={() => setVideo(true)}><Clapperboard size={17} /> Видео</button>
-    </div>
+    </div>}
     {!video && item.alternateImage && <div className="info-photo-options" role="group" aria-label="Варианты изображения">
       <button className="secondary" aria-pressed={!showAlternate} onClick={() => setShowAlternate(false)}>Основной вид</button>
       <button className="secondary" aria-pressed={showAlternate} onClick={() => setShowAlternate(true)}>{item.alternateImage.label}</button>
